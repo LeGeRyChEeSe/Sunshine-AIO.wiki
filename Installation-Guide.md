@@ -24,8 +24,8 @@ This comprehensive guide covers all installation methods and configuration optio
 
 ### Required Permissions
 - **Administrator privileges** for installation
-- **PowerShell execution** permissions
-- **Windows Firewall** configuration access
+
+*Note: Python 3.8+, Git, and PowerShell execution permissions will be automatically handled by the installation script*
 
 ## 🚀 Installation Methods
 
@@ -37,53 +37,62 @@ This comprehensive guide covers all installation methods and configuration optio
 irm https://sunshine-aio.com/script.ps1 | iex
 ```
 
-**What it does:**
-- Downloads the latest Sunshine-AIO version
-- Installs all dependencies automatically
-- Guides you through component selection
-- Configures everything for immediate use
+**What it does automatically:**
+- ✅ **Checks system requirements** and compatibility
+- ✅ **Installs Python 3.8+** if not already present
+- ✅ **Installs Git** if not already present
+- ✅ **Downloads latest Sunshine-AIO** from GitHub repository
+- ✅ **Creates Python virtual environment** for isolation
+- ✅ **Installs all required packages** (requests, psutil, etc.)
+- ✅ **Sets up project structure** and creates shortcuts
+- ✅ **Guides through component selection** interactively
+- ✅ **Configures everything** for immediate use
 
-### Method 2: PowerShell Script (Manual Download)
+**User interaction required:**
+- Choose installation directory (default provided)
+- Select components to install (Sunshine, VDD, Playnite, etc.)
+- Configure Sunshine settings when prompted
 
-**Step 1: Download**
-```powershell
-# Option A: Git clone
-git clone https://github.com/LeGeRyChEeSe/Sunshine-AIO.git
-cd Sunshine-AIO
+### Method 2: Manual Installation (Advanced Users)
 
-# Option B: Download ZIP
-# Download from: https://github.com/LeGeRyChEeSe/Sunshine-AIO/releases
+**For developers or users who prefer manual control:**
+
+**Step 1: Download Repository**
+```bash
+# Manually download from GitHub
+https://github.com/LeGeRyChEeSe/Sunshine-AIO/releases
 # Extract to desired location
 ```
 
-**Step 2: Run Installation**
+**Step 2: Manual Setup**
 ```powershell
-# Right-click "Run as Administrator"
-powershell -ExecutionPolicy Bypass -File install.ps1
-
-# Or if execution policy issues:
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
-.\install.ps1
+# Install Python 3.8+ manually if needed
+# Install Git manually if needed
+# Create virtual environment
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+python src/main.py
 ```
 
-### Method 3: Python Direct
+**Note:** Method 1 (one-line PowerShell) is strongly recommended as it handles all these steps automatically.
 
-**Step 1: Install Python Dependencies**
+### Method 3: Legacy/Development Mode
+
+**Only use if you already have the repository and want to run directly:**
 ```batch
+# Ensure you have the repository downloaded
 # Ensure Python 3.8+ is installed
 python --version
 
 # Install required packages
 pip install -r requirements.txt
-```
 
-**Step 2: Run Main Application**
-```batch
 # Run as Administrator
 python src/main.py
-
-# Follow the interactive menu
 ```
+
+**Note:** This method requires manual setup of Python environment and dependencies.
 
 ### Method 4: GUI Interface (In Development)
 
