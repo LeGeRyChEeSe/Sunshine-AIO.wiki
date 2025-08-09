@@ -6,7 +6,10 @@ Complete guide for setting up a development environment to contribute to Sunshin
 
 ### Required Software
 
-**Development Tools:**
+**For End Users:**
+- Just run: `irm https://sunshine-aio.com/script.ps1 | iex` (installs everything automatically)
+
+**For Developers:**
 - **Python 3.8+** (recommended: Python 3.11)
 - **Git** for version control
 - **Visual Studio Code** or **PyCharm** (recommended IDEs)
