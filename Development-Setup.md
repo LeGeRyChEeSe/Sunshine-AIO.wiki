@@ -152,14 +152,14 @@ Sunshine-AIO/
 ### Code Organization
 
 **Core Principles:**
-- **Separation of Concerns:** GUI, business logic, and system operations are separate
+- **Separation of Concerns:** CLI, business logic, and system operations are separate
 - **Dependency Injection:** Components receive dependencies rather than creating them
 - **Error Handling:** Comprehensive error handling with proper logging
 - **Testability:** Code designed to be easily testable
 
 **Module Dependencies:**
 ```
-GUI Layer (gui/) → Business Logic (adapters/) → Core Logic (misc/)
+CLI Layer (menu/) → Business Logic (adapters/) → Core Logic (misc/)
 ```
 
 ## 🧪 Testing Framework

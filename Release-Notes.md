@@ -34,7 +34,6 @@ irm https://sunshine-aio.com/script.ps1 | iex
 
 #### Future Enhancements
 - **Planned improvements:** Enhanced installation progress tracking
-- **Future considerations:** Potential graphical interface
 - **Focus on reliability:** Continued CLI optimization
 
 ### 🛠️ Improvements
@@ -81,7 +80,6 @@ irm https://sunshine-aio.com/script.ps1 | iex
 #### Architecture Improvements
 - **Refactored installation system** for better modularity
 - **Improved error handling** throughout codebase
-- **Better separation of concerns** between GUI and CLI
 - **Enhanced configuration management**
 
 #### Code Quality
@@ -261,8 +259,8 @@ irm https://sunshine-aio.com/script.ps1 | iex
 
 **Automatic Migration:**
 - Installation tracker data is automatically migrated
-- GUI components are automatically added
 - Existing configurations are preserved
+- Service continuity maintained
 
 **Manual Steps:**
 1. **Backup your configuration** before upgrading
@@ -310,7 +308,6 @@ irm https://sunshine-aio.com/script.ps1 | iex
 | Playnite Integration | ❌ | ❌ | ✅ | ✅ | ✅ |
 | Complete Uninstaller | ❌ | ❌ | ✅ | ✅ | ✅ |
 | Multi-language Support | ❌ | ❌ | ❌ | ✅ | ✅ |
-| GUI Interface | ❌ | ❌ | ❌ | ❌ | 🚧 In Dev |
 | Installation Tracking | ❌ | ❌ | Basic | ✅ | ✅ |
 
 ### Download Statistics
@@ -329,11 +326,10 @@ irm https://sunshine-aio.com/script.ps1 | iex
 ## 🎯 Upcoming Releases
 
 ### Version 0.4.0 (Planned - September 2025)
-- **CLI Interface** - Command-line interface with menu system
-- **Web-based management interface**
-- **Cloud configuration sync**
+- **Enhanced CLI interface** with improved menu system
 - **Advanced HDR management**
-- **Performance monitoring dashboard**
+- **Performance monitoring tools**
+- **Cloud configuration sync**
 
 ### Version 0.5.0 (Planned - Q4 2025)
 - **Multi-user support**

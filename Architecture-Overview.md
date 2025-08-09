@@ -60,7 +60,7 @@ sequenceDiagram
 
 ### 3. Virtual Display System
 - **IDD Sample Driver**: Microsoft's virtual display driver
-- **VDD Control**: GUI tool for driver management
+- **VDD Control**: Tool for driver management
 - **Display Profiles**: Custom resolution and HDR configurations
 - **Multi-monitor Support**: Multiple virtual displays
 
@@ -191,7 +191,6 @@ The architecture supports easy addition of new streaming components:
 4. **Testing**: Verify integration with existing components
 
 ### Future Enhancements
-- **GUI Interface**: Visual installer and configuration tool
 - **Cloud Integration**: Remote configuration and monitoring
 - **Plugin System**: Community-contributed components
 - **Advanced Analytics**: Performance monitoring and optimization

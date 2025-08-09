@@ -241,25 +241,25 @@ class SunshineAIOUninstaller:
         """
 ```
 
-## 🎨 GUI Framework
+## 🎮 CLI Interface
 
 ### Menu Handler (`src/misc/MenuHandler.py`)
 
 Primary CLI interface with interactive menu system.
 
-#### Class: `MainWindow`
+#### Class: `MenuHandler`
 
 ```python
-class MainWindow(ctk.CTk):
+class MenuHandler:
     def __init__(self):
-        """Initialize main application window with modern UI."""
+        """Initialize CLI menu system."""
         
-    def show_page(self, page_name: str):
+    def show_menu(self, menu_name: str):
         """
-        Navigate to specific page.
+        Display specific menu.
         
         Args:
-            page_name (str): Page identifier
+            menu_name (str): Menu identifier
         """
         
     def update_progress(self, progress: float, message: str):
@@ -271,10 +271,6 @@ class MainWindow(ctk.CTk):
             message (str): Status message
         """
 ```
-
-### Menu Adapter (`src/gui/adapters/menu_adapter.py`)
-
-Business logic adapter connecting GUI to core functionality.
 
 #### Class: `MenuAdapter`
 
@@ -351,16 +347,16 @@ COMPONENTS_REGISTRY = {
 }
 ```
 
-#### Step 3: Add to GUI
+#### Step 3: Add to CLI Menu
 
 ```python
-# In install_page.py
-def _create_component_checkboxes(self):
-    # Add checkbox for new component
-    self.component_checkboxes["my_component"] = ctk.CTkCheckBox(
-        self, text="My Component", 
-        variable=self.component_vars["my_component"]
-    )
+# In MenuHandler.py
+def _create_component_menu(self):
+    # Add menu option for new component
+    self.components["my_component"] = {
+        "name": "My Component",
+        "description": "Component description"
+    }
 ```
 
 ### Custom Configuration Options
@@ -571,9 +567,9 @@ def safe_install_component(component: str) -> tuple:
     "resolution": "1920x1080",
     "bitrate": 20000
   },
-  "gui": {
-    "theme": "dark",
-    "auto_start_installation": false
+  "cli": {
+    "auto_start_installation": false,
+    "show_progress": true
   }
 }
 ```
