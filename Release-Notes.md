@@ -5,6 +5,13 @@
 **Release Date:** August 5, 2025  
 **Download:** [GitHub Releases](https://github.com/LeGeRyChEeSe/Sunshine-AIO/releases/tag/v0.3.2)
 
+### ⚡ Quick Update
+```powershell
+# Fastest way to update (Run as Administrator)
+irm https://sunshine-aio.com/script.ps1 | iex
+# When prompted, provide your existing installation path for automatic update
+```
+
 ### ✨ New Features
 
 #### Installation Tracking System
@@ -317,11 +324,11 @@
 ## 🎯 Upcoming Releases
 
 ### Version 0.4.0 (Planned - September 2025)
+- **GUI Interface** - Complete graphical user interface
 - **Web-based management interface**
 - **Cloud configuration sync**
 - **Advanced HDR management**
 - **Performance monitoring dashboard**
-- **Plugin system for extensions**
 
 ### Version 0.5.0 (Planned - Q4 2025)
 - **Multi-user support**
