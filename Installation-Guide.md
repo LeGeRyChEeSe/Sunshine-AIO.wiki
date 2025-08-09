@@ -42,31 +42,24 @@ irm https://sunshine-aio.com/script.ps1 | iex
 - Component choices (Sunshine, VDD, Playnite)
 - Basic Sunshine configuration
 
-### Method 2: Manual Installation (Advanced)
+### Alternative: Development/Testing Mode
 
-**For experienced users:**
+**For developers only:**
 
-1. **Download:** Get latest release from [GitHub](https://github.com/LeGeRyChEeSe/Sunshine-AIO/releases)
-2. **Extract:** Unzip to desired location
-3. **Setup Environment:**
+**Note:** There is no public download available. This method is only for developers who have direct repository access.
+
+1. **Clone repository** (developers only)
+2. **Setup environment:**
 ```powershell
 python -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt
 ```
-4. **Launch:** `python src/main.py`
+3. **Launch:** Use development environment
 
-**Note:** Automated installation is recommended for most users.
+**Important:** Regular users should use the automated PowerShell installation only.
 
-### Alternative: Direct Launch
-
-**If you have the repository:**
-```batch
-# Ensure Python 3.8+ is installed
-python --version
-pip install -r requirements.txt
-python src/main.py
-```
+**Note:** The above development mode replaces any manual installation methods. There are no public downloads or releases available for manual installation.
 
 ## 🎛️ Component Selection
 
@@ -149,24 +142,7 @@ Select components to install:
 - Network settings
 - Display preferences
 
-### Silent Installation
-
-For automated deployments:
-```json
-{
-  "components": ["sunshine", "vdd"],
-  "sunshine_options": {
-    "port": 47989,
-    "auto_start": true
-  },
-  "vdd_options": {
-    "resolution": "1920x1080",
-    "refresh_rate": 60
-  }
-}
-```
-
-Run with: `python src/main.py --config config.json --silent`
+**Note:** Silent installation mode is not currently available - all installation requires user interaction through the PowerShell script.
 
 ## 🔧 Post-Installation Configuration
 
@@ -368,17 +344,20 @@ System Events: Windows Event Viewer → Sunshine
 
 ### Update Process
 
-**Easiest Method:**
+**Method 1 (Easiest):**
+1. **Launch:** Use the "Sunshine-AIO" shortcut in the installation folder
+2. **Update:** Select update option from the main menu
+3. **Automatic:** Tool will update itself automatically
+
+**Method 2 (PowerShell):**
 ```powershell
-# Run the installer again - it will detect and update existing installation
+# From inside the Sunshine-AIO folder (recommended)
+cd "path\to\Sunshine-AIO"
+irm https://sunshine-aio.com/script.ps1 | iex
+
+# OR from anywhere - you'll be prompted for the installation path
 irm https://sunshine-aio.com/script.ps1 | iex
 ```
-
-**Manual Update:**
-1. **Backup:** Export Sunshine configuration from Web UI
-2. **Download:** Latest release from GitHub
-3. **Update:** Run `python src/main.py` and select update option
-4. **Restore:** Re-import Sunshine settings if needed
 
 ## 🚨 Security Best Practices
 

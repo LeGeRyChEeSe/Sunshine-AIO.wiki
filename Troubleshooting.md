@@ -4,9 +4,17 @@ This guide addresses the most common issues reported by Sunshine-AIO users. Solu
 
 ## ⚡ First Step - Try Reinstalling
 
-Most issues are resolved by running the installer again:
+Most issues are resolved by reinstalling:
+
+**Option 1:** Use the "Sunshine-AIO" shortcut if already installed
+
+**Option 2:** PowerShell reinstall:
 ```powershell
-# Run as Administrator
+# From inside Sunshine-AIO folder (Run as Administrator)
+cd "path\to\Sunshine-AIO"
+irm https://sunshine-aio.com/script.ps1 | iex
+
+# OR from anywhere (you'll need to specify installation path)
 irm https://sunshine-aio.com/script.ps1 | iex
 ```
 
@@ -114,6 +122,7 @@ irm https://sunshine-aio.com/script.ps1 | iex
 **Solutions:**
 1. **Debug Mode:**
    ```powershell
+   # From Sunshine-AIO folder or specify path when prompted
    powershell -NoExit -ExecutionPolicy Bypass
    irm https://sunshine-aio.com/script.ps1 | iex
    ```
@@ -123,7 +132,7 @@ irm https://sunshine-aio.com/script.ps1 | iex
    python --version  # Should be 3.8+
    ```
 
-3. **Alternative:** Download and run manually from GitHub releases
+3. **Alternative:** Use "Sunshine-AIO" shortcut if already installed
 
 ### Issue: Virtual Display Driver not working
 **Symptoms:** No virtual display appears in Windows Display Settings.

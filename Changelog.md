@@ -14,11 +14,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Support for complete component uninstallation
   - Installation verification and integrity checking
 
-- **GUI Interface (In Development)**
-  - Graphical interface being developed using CustomTkinter
-  - Planned: Real-time installation progress tracking
-  - Planned: Component selection with visual feedback
-  - Planned: Responsive design with dark/light theme support
+- **Interface Improvements**
+  - Enhanced command-line interface with interactive menus
+  - Improved installation progress reporting
+  - Better component selection workflow
+  - Streamlined user experience
 
 - **Enhanced VDD Support**
   - Improved Virtual Display Driver detection logic
@@ -43,7 +43,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Enhanced requests library with better security
   - Improved psutil for system monitoring
   - Updated colorama for better terminal output
-  - CustomTkinter prepared for future GUI interface
+  - Core Python modules optimized for CLI operations
 
 - **Enhanced System Integration**
   - Better Windows service management
@@ -357,4 +357,4 @@ For detailed migration instructions, see the [Migration Guide](Migration-Guide).
 
 ---
 
-*This changelog follows [Keep a Changelog](https://keepachangelog.com/) format. For the most up-to-date release information, check our [GitHub Releases](https://github.com/LeGeRyChEeSe/Sunshine-AIO/releases) page.*
+*This changelog follows [Keep a Changelog](https://keepachangelog.com/) format. For the most up-to-date version information, check our [GitHub Tags](https://github.com/LeGeRyChEeSe/Sunshine-AIO/tags) page.*

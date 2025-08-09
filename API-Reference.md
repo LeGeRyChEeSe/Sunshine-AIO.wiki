@@ -243,9 +243,9 @@ class SunshineAIOUninstaller:
 
 ## 🎨 GUI Framework
 
-### Main Window (`src/gui/main_window.py`)
+### Menu Handler (`src/misc/MenuHandler.py`)
 
-Primary GUI application window using CustomTkinter.
+Primary CLI interface with interactive menu system.
 
 #### Class: `MainWindow`
 

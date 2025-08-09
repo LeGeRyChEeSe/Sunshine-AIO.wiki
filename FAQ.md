@@ -186,19 +186,24 @@ Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
 
 ### Q: How do I update Sunshine-AIO?
 **A:** 
-**Easiest method:**
+**Method 1 (Easiest):** If already installed, use the "Sunshine-AIO" shortcut in the installation folder to launch and select update option from the menu.
+
+**Method 2:** PowerShell update:
 ```powershell
+# From inside the Sunshine-AIO folder (auto-detects installation)
+cd "path\to\Sunshine-AIO"
+irm https://sunshine-aio.com/script.ps1 | iex
+
+# OR from anywhere (you'll need to specify the installation path when prompted)
 irm https://sunshine-aio.com/script.ps1 | iex
 ```
-The script detects existing installations and updates automatically.
-
-**Manual method:** Download latest release from GitHub and run update option from main menu.
 
 ### Q: How do I completely uninstall Sunshine-AIO?
 **A:** Use the built-in uninstaller:
 ```batch
-Sunshine-AIO.bat
-# Select "Uninstall all components"
+# Launch using the installer-created shortcut
+"Sunshine-AIO"
+# Then select "Uninstall all components"
 ```
 
 **Removes:** All applications, drivers, services, and configuration files

@@ -114,8 +114,8 @@ sphinx>=6.0.0
 Sunshine-AIO/
 ├── src/                          # Source code
 │   ├── main.py                   # CLI entry point
-│   ├── gui_main.py              # GUI entry point
-│   ├── gui/                     # GUI components
+│   ├── misc/                    # Core modules
+│   ├── tools/                   # Downloaded components
 │   │   ├── __init__.py
 │   │   ├── main_window.py       # Main application window
 │   │   ├── pages/              # UI pages
@@ -609,10 +609,10 @@ Brief description of changes made.
             "justMyCode": false
         },
         {
-            "name": "Debug GUI",
+            "name": "Debug CLI",
             "type": "python", 
             "request": "launch",
-            "program": "${workspaceFolder}/src/gui_main.py",
+            "program": "${workspaceFolder}/src/main.py",
             "console": "integratedTerminal",
             "justMyCode": false
         },

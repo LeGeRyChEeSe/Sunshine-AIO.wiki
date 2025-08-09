@@ -10,32 +10,23 @@ Complete guide for upgrading between Sunshine-AIO versions and migrating from ot
 
 **What's New:**
 - Enhanced installation tracking system
-- New GUI interface (beta)
+- Enhanced CLI interface
 - Improved VDD support
 - Better error handling and logging
 
 **Migration Steps:**
-```bash
-# Method 1: Automatic Update (Fastest)
+
+**Method 1 (Easiest):** Use the "Sunshine-AIO" shortcut in your installation folder and select update option.
+
+**Method 2 (PowerShell):**
+```powershell
+# From inside your Sunshine-AIO folder (recommended)
+cd "path\to\your\Sunshine-AIO"
 irm https://sunshine-aio.com/script.ps1 | iex
-# When prompted, provide your existing Sunshine-AIO installation path
-# The script will automatically backup, update, and preserve configurations
+# Script will automatically detect and update the existing installation
 
-# Method 2: Manual Update
-# 1. Backup current configuration
-copy "C:\ProgramData\Sunshine\*" "C:\Backup\Sunshine\"
-copy "src\misc\variables\installation_tracker.json" "C:\Backup\"
-
-# 2. Download new version
-git pull origin main
-# Or download latest release
-
-# 3. Run upgrade
-python src/main.py
-# Select "Update components" option
-
-# 4. Verify installation
-python src/main.py  # Test updated CLI interface
+# OR from anywhere (you'll be prompted for installation path)
+irm https://sunshine-aio.com/script.ps1 | iex
 ```
 
 **Automatic Migration Features:**
@@ -44,16 +35,15 @@ python src/main.py  # Test updated CLI interface
 - ✅ **Service continuity** - No service interruption
 - ✅ **Application configs** - Game applications preserved
 
-**Manual Verification:**
-```bash
+**Verification Steps:**
+```powershell
 # Check service status
 Get-Service -Name "SunshineService"
 
-# Verify applications still work
-# Test streaming with Moonlight
+# Verify virtual display (if applicable)
+Get-PnpDevice -Class "Display" | Where-Object {$_.FriendlyName -like "*Virtual*"}
 
-# Check installation tracking
-# Review installation_tracker.json for completeness
+# Test streaming with Moonlight client
 ```
 
 #### From 0.3.0 to 0.3.2 (Major Update)
@@ -64,26 +54,19 @@ Get-Service -Name "SunshineService"
 - Some configuration paths changed
 
 **Migration Process:**
-```bash
-# 1. Full backup (IMPORTANT)
-robocopy "C:\ProgramData\Sunshine" "C:\Backup\Sunshine" /E /COPYALL
-robocopy "src" "C:\Backup\Sunshine-AIO-src" /E
-
-# 2. Export Sunshine configuration
-# Sunshine Web UI → Configuration → Export
-
-# 3. Clean installation (recommended)
-python src/main.py
-# Select "Uninstall all components"
-
-# 4. Fresh installation
-git pull origin main
-python src/main.py
-# Install desired components
-
-# 5. Import configuration
-# Sunshine Web UI → Configuration → Import
-```
+1. **Full backup** (IMPORTANT):
+   - Export configuration from Sunshine Web UI
+   - Backup: `C:\ProgramData\Sunshine`
+   
+2. **Fresh installation:**
+   ```powershell
+   # Use PowerShell command for clean installation
+   irm https://sunshine-aio.com/script.ps1 | iex
+   ```
+   
+3. **Restore configuration:**
+   - Import configuration in Sunshine Web UI
+   - Reconfigure applications as needed
 
 #### From 0.2.x to 0.3.2 (Major Architecture Change)
 
@@ -94,22 +77,18 @@ python src/main.py
 - New dependency requirements
 
 **Required Migration:**
-```bash
-# 1. Document current configuration
-# Screenshot Sunshine Web UI settings
-# List installed games/applications
-# Note custom configurations
+1. **Document current setup:**
+   - Screenshot Sunshine Web UI settings
+   - List installed games/applications
+   - Note custom configurations
 
-# 2. Complete removal of old version
-# Manually uninstall components
-# Clean registry entries
-# Remove service files
+2. **Clean installation:**
+   ```powershell
+   # Use PowerShell for fresh installation
+   irm https://sunshine-aio.com/script.ps1 | iex
+   ```
 
-# 3. Fresh installation
-# Download v0.3.2
-# Install with clean slate
-# Reconfigure applications
-```
+3. **Reconfigure manually** using documented settings
 
 ### Legacy Version Upgrades
 
@@ -122,13 +101,10 @@ python src/main.py
 - No VDD support → Full virtual display integration
 
 **Migration Strategy:**
-```bash
-# Complete replacement required
-# 1. Backup Sunshine configuration manually
-# 2. Uninstall old version completely
-# 3. Install current version fresh
-# 4. Reconfigure from documentation
-```
+- Complete replacement required
+- Backup Sunshine configuration manually
+- Use PowerShell installation for current version
+- Reconfigure from backup documentation
 
 ## 🔧 Component-Specific Migration
 
@@ -136,8 +112,7 @@ python src/main.py
 
 **Configuration Locations:**
 ```
-Old location: Various scattered files
-New location: C:\ProgramData\Sunshine\
+Current location: C:\ProgramData\Sunshine\
 
 Files to preserve:
 - config.json (main configuration)
@@ -146,33 +121,10 @@ Files to preserve:
 - credentials.json (user accounts)
 ```
 
-**Automated Migration:**
-```python
-# Migration script included in v0.3.2
-from src.misc.Config import Config
-
-config = Config()
-config.migrate_sunshine_config()
-```
-
-**Manual Migration:**
-```json
-// Old format example
-{
-  "sunshine_name": "MyPC",
-  "port": 47989
-}
-
-// New format (auto-migrated)
-{
-  "sunshine": {
-    "name": "MyPC", 
-    "port": 47989,
-    "install_path": "C:\\Program Files\\Sunshine",
-    "version": "detected"
-  }
-}
-```
+**Migration Notes:**
+- Sunshine-AIO automatically detects existing Sunshine installations
+- Configuration is preserved during updates
+- Use Sunshine Web UI Export/Import for manual backups
 
 ### Virtual Display Driver Migration
 
@@ -182,15 +134,12 @@ config.migrate_sunshine_config()
 - v0.3.2: Improved installation tracking
 
 **Migration Process:**
-```bash
+```powershell
 # Check current VDD status
 Get-PnpDevice -Class "Display" | Where-Object {$_.FriendlyName -like "*Virtual*"}
-
-# If VDD exists but not tracked:
-python src/main.py
-# Select "Detect existing installations"
-# System will scan and track existing VDD
 ```
+
+If VDD exists but not tracked, use the "Sunshine-AIO" shortcut and the tool will detect existing installations automatically.
 
 ### Playnite Integration Migration
 
@@ -198,20 +147,14 @@ python src/main.py
 - v0.3.0+: Playnite + Playnite Watcher support
 - v0.3.2: Enhanced integration tracking
 
-**Migration Steps:**
-```bash
-# Preserve Playnite library
-# Location: C:\Users\[user]\AppData\Roaming\Playnite
-
-# Backup library database
-copy "%AppData%\Playnite\library\*" "C:\Backup\Playnite\"
-
-# Migration will preserve:
-# - Game library data
-# - Custom categories
-# - Metadata and artwork
-# - Controller configurations
-```
+**Migration Notes:**
+- Playnite library location: `C:\Users\[user]\AppData\Roaming\Playnite`
+- Migration automatically preserves:
+  - Game library data
+  - Custom categories  
+  - Metadata and artwork
+  - Controller configurations
+- **Backup recommended:** Copy `%AppData%\Playnite\*` before migration
 
 ## 🏠 Migrating from Other Streaming Solutions
 
@@ -220,35 +163,35 @@ copy "%AppData%\Playnite\library\*" "C:\Backup\Playnite\"
 **Coming from standalone Sunshine:**
 
 **Pre-Migration Assessment:**
-```bash
+```powershell
 # Check current Sunshine installation
 Get-Service -Name "SunshineService"
-ls "C:\Program Files\Sunshine"
+Get-ChildItem "C:\Program Files\Sunshine"
 
 # Check configuration
-dir "C:\ProgramData\Sunshine"
-
-# List applications
-# Check apps.json content
+Get-ChildItem "C:\ProgramData\Sunshine"
 ```
 
 **Migration Process:**
-```bash
-# 1. Backup existing configuration
-robocopy "C:\ProgramData\Sunshine" "C:\Backup\Sunshine-Standalone" /E
+1. **Backup existing configuration:**
+   ```batch
+   robocopy "C:\ProgramData\Sunshine" "C:\Backup\Sunshine-Standalone" /E
+   ```
 
-# 2. Stop Sunshine service
-net stop SunshineService
+2. **Stop Sunshine service:**
+   ```batch
+   net stop SunshineService
+   ```
 
-# 3. Install Sunshine-AIO
-python src/main.py
-# Select "Detect existing Sunshine installation"
-# System will incorporate existing setup
+3. **Install Sunshine-AIO:**
+   ```powershell
+   irm https://sunshine-aio.com/script.ps1 | iex
+   # Script will detect existing Sunshine installation automatically
+   ```
 
-# 4. Verify migration
-# Test existing applications
-# Check service functionality
-```
+4. **Verify migration:**
+   - Test existing applications
+   - Check service functionality
 
 ### From NVIDIA GameStream (Legacy)
 
@@ -264,22 +207,22 @@ python src/main.py
 - ✅ **Community support** and features
 
 **Migration Steps:**
-```bash
-# 1. Document GameStream settings
-# Screenshot resolution/bitrate settings
-# List configured games
+1. **Document GameStream settings:**
+   - Screenshot resolution/bitrate settings
+   - List configured games
 
-# 2. Disable GameStream
-# NVIDIA Control Panel → GameStream → Disable
+2. **Disable GameStream:**
+   - NVIDIA Control Panel → GameStream → Disable
 
-# 3. Install Sunshine-AIO
-python src/main.py
-# Full installation with all components
+3. **Install Sunshine-AIO:**
+   ```powershell
+   irm https://sunshine-aio.com/script.ps1 | iex
+   # Select all components for full installation
+   ```
 
-# 4. Configure equivalent settings
-# Use GameStream settings as reference
-# Configure games in Sunshine Web UI
-```
+4. **Configure equivalent settings:**
+   - Use GameStream settings as reference
+   - Configure games in Sunshine Web UI
 
 ### From Parsec
 
@@ -295,18 +238,16 @@ Gaming Focus        | General     | Gaming optimized
 ```
 
 **Migration Considerations:**
-```bash
-# Parsec advantages to consider:
-# - Cloud streaming capability
-# - Team/business features
-# - Cross-platform hosting
+**Parsec advantages:**
+- Cloud streaming capability
+- Team/business features
+- Cross-platform hosting
 
-# Sunshine-AIO advantages:
-# - No cloud dependency
-# - Better gaming performance
-# - Open source flexibility
-# - Virtual display integration
-```
+**Sunshine-AIO advantages:**
+- No cloud dependency
+- Better gaming performance
+- Open source flexibility
+- Virtual display integration
 
 **Configuration Mapping:**
 ```json
@@ -330,22 +271,22 @@ Gaming Focus        | General     | Gaming optimized
 - ❌ **Steam ecosystem** integration sufficient
 
 **Migration Process:**
-```bash
-# Steam Remote Play settings to document:
-# - Resolution preferences
-# - Bitrate settings
-# - Controller configurations
-# - Game-specific optimizations
+1. **Document Steam Remote Play settings:**
+   - Resolution preferences
+   - Bitrate settings
+   - Controller configurations
+   - Game-specific optimizations
 
-# Install Sunshine-AIO with Steam integration:
-python src/main.py
-# Select Sunshine + Steam integration components
+2. **Install Sunshine-AIO with Steam integration:**
+   ```powershell
+   irm https://sunshine-aio.com/script.ps1 | iex
+   # Select Sunshine + all components for best Steam integration
+   ```
 
-# Configure Steam in Sunshine:
-# Add Steam Big Picture as application
-# Configure controller support
-# Test game streaming
-```
+3. **Configure Steam in Sunshine:**
+   - Add Steam Big Picture as application
+   - Configure controller support
+   - Test game streaming
 
 ## 🛠️ Troubleshooting Migration Issues
 
@@ -356,112 +297,106 @@ python src/main.py
 **Issue:** Settings lost during upgrade
 
 **Solutions:**
-```bash
-# Check backup location
-dir "C:\ProgramData\Sunshine.backup"
+1. **Check if backup exists:**
+   ```batch
+   dir "C:\ProgramData\Sunshine.backup"
+   ```
 
-# Manual restore
-robocopy "C:\ProgramData\Sunshine.backup" "C:\ProgramData\Sunshine" /E
+2. **Manual restore:**
+   ```batch
+   robocopy "C:\ProgramData\Sunshine.backup" "C:\ProgramData\Sunshine" /E
+   ```
 
-# Re-import configuration
-# Sunshine Web UI → Configuration → Import
-```
+3. **Re-import configuration:**
+   - Sunshine Web UI → Configuration → Import
 
 #### Service Installation Failure
 
 **Issue:** SunshineService won't start after migration
 
 **Solutions:**
-```bash
-# Check service status
-sc query SunshineService
+1. **Check service status:**
+   ```batch
+   sc query SunshineService
+   ```
 
-# Reinstall service
-sc delete SunshineService
-python src/main.py
-# Reinstall Sunshine component
+2. **Reinstall using Sunshine-AIO:**
+   - Use "Sunshine-AIO" shortcut
+   - Select "Reinstall Sunshine component"
 
-# Check Windows Event Viewer for errors
-eventvwr.msc
-```
+3. **Check Windows Event Viewer:**
+   ```batch
+   eventvwr.msc
+   ```
 
 #### Virtual Display Not Working
 
 **Issue:** VDD not detected after migration
 
 **Solutions:**
-```bash
-# Check device manager
-devmgmt.msc
-# Look for "IDD HDR" under Display adapters
+1. **Check Device Manager:**
+   - Look for "IDD HDR" under Display adapters
 
-# Reinstall VDD
-python src/main.py
-# Select "Reinstall Virtual Display Driver"
+2. **Reinstall VDD:**
+   - Use "Sunshine-AIO" shortcut
+   - Select "Reinstall Virtual Display Driver"
 
-# Manual VDD installation
-cd "tools\VDD Control"
-"VDD Control.exe"
-```
+3. **Manual VDD installation:**
+   - Navigate to VDD Control in tools folder
+   - Run as Administrator
 
 #### Applications Missing
 
 **Issue:** Configured applications don't appear
 
 **Solutions:**
-```bash
-# Check apps.json
-type "C:\ProgramData\Sunshine\apps.json"
+1. **Check apps.json:**
+   ```batch
+   type "C:\ProgramData\Sunshine\apps.json"
+   ```
 
-# Restore from backup
-copy "C:\Backup\Sunshine\apps.json" "C:\ProgramData\Sunshine\"
+2. **Restart Sunshine service:**
+   ```batch
+   net stop SunshineService
+   net start SunshineService
+   ```
 
-# Restart Sunshine service
-net stop SunshineService
-net start SunshineService
-```
+3. **Reconfigure applications** in Sunshine Web UI
 
 ### Recovery Procedures
 
 #### Complete Migration Failure
 
 **Recovery Steps:**
-```bash
-# 1. Stop all services
-net stop SunshineService
+1. **Stop all services:**
+   ```batch
+   net stop SunshineService
+   ```
 
-# 2. Restore from backup
-robocopy "C:\Backup\Sunshine" "C:\ProgramData\Sunshine" /E /PURGE
+2. **Clean installation:**
+   ```powershell
+   irm https://sunshine-aio.com/script.ps1 | iex
+   # Fresh installation will replace problematic components
+   ```
 
-# 3. Clean installation
-python src/main.py
-# Select "Uninstall all components"
-# Then reinstall with original settings
-```
+3. **Restore from backup:**
+   - Import Sunshine configuration from backup
+   - Reconfigure applications manually
 
 #### Partial Installation State
 
 **Issue:** Some components installed, others failed
 
 **Recovery:**
-```bash
-# Check installation status
-python src/main.py
-# Select "Status and diagnostics"
-
-# Review installation tracker
-type "src\misc\variables\installation_tracker.json"
-
-# Selective reinstallation
-python src/main.py
-# Install only missing components
-```
+1. **Use Sunshine-AIO shortcut**
+2. **Check installation status** in the tool menu
+3. **Selective reinstallation** of missing components only
 
 ## 📊 Migration Checklist
 
 ### Pre-Migration Checklist
 
-```bash
+```
 ✅ Backup Sunshine configuration directory
 ✅ Export Sunshine applications list  
 ✅ Document custom settings and passwords
@@ -474,7 +409,7 @@ python src/main.py
 
 ### Post-Migration Verification
 
-```bash
+```
 ✅ Sunshine service running
 ✅ Web UI accessible (https://localhost:47990)
 ✅ Applications list populated
@@ -482,29 +417,29 @@ python src/main.py
 ✅ Streaming test successful
 ✅ Controller functionality verified
 ✅ Performance comparable or better
-✅ All desired components tracked in installation_tracker.json
 ```
 
 ### Rollback Plan
 
 **If migration fails:**
-```bash
-# 1. Stop new installation
-net stop SunshineService
+1. **Stop new installation:**
+   ```batch
+   net stop SunshineService
+   ```
 
-# 2. Restore backup
-robocopy "C:\Backup\Sunshine" "C:\ProgramData\Sunshine" /E /PURGE
+2. **Restore backup:**
+   ```batch
+   robocopy "C:\Backup\Sunshine" "C:\ProgramData\Sunshine" /E /PURGE
+   ```
 
-# 3. Reinstall previous version (if available)
-# Download previous release from GitHub
+3. **Fresh installation:**
+   ```powershell
+   irm https://sunshine-aio.com/script.ps1 | iex
+   ```
 
-# 4. Report issue with logs
-# Create GitHub issue with:
-# - Migration steps attempted
-# - Error messages encountered
-# - System information
-# - Installation logs
-```
+4. **Report issue with logs:**
+   - Create GitHub issue with migration details
+   - Include error messages and system information
 
 ---
 

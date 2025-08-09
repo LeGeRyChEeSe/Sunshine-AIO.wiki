@@ -28,16 +28,15 @@ irm https://sunshine-aio.com/script.ps1 | iex
 - ✅ Sets up project structure and shortcuts
 - ✅ Guides you through component selection
 
-### 2. Alternative: Manual Installation
-```bash
-# Only if you prefer manual setup
-# Download from: https://github.com/LeGeRyChEeSe/Sunshine-AIO/releases
-# Extract and run: python src/main.py
+### 2. After Installation
+The PowerShell script will:
+- Create a "Sunshine-AIO" shortcut in the installation folder
+- Guide you through component selection
+- Set up everything automatically
 
-# Note: GUI interface in development (coming soon!)
-```
+**Note:** There are no manual download options - use the PowerShell command only.
 
-### 2. Basic Configuration
+### 3. Component Selection
 When prompted, select these components for a quick setup:
 
 - ✅ **Sunshine** (Required)
@@ -46,7 +45,7 @@ When prompted, select these components for a quick setup:
 - ⏹️ **Playnite** (Skip for now)
 - ⏹️ **Playnite Watcher** (Skip for now)
 
-### 3. Configure Sunshine
+### 4. Configure Sunshine
 1. Open **Sunshine Web UI**: `https://localhost:47990`
 2. Set a **username and password**
 3. Add your first application:
@@ -56,7 +55,7 @@ When prompted, select these components for a quick setup:
    Working Directory: C:\
    ```
 
-### 4. Connect with Moonlight
+### 5. Connect with Moonlight
 1. Install **Moonlight** on your client device
 2. **Scan for PC** or enter your host IP manually
 3. **Pair** using the PIN displayed in Sunshine

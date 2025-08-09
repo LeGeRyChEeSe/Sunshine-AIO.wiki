@@ -3,13 +3,19 @@
 ## 🚀 Version 0.3.2 - Enhanced Installation Detection and VDD Support
 
 **Release Date:** August 5, 2025  
-**Download:** [GitHub Releases](https://github.com/LeGeRyChEeSe/Sunshine-AIO/releases/tag/v0.3.2)
+**Installation:** Use the PowerShell command `irm https://sunshine-aio.com/script.ps1 | iex`
 
 ### ⚡ Quick Update
+**Method 1 (Easiest):** Use the "Sunshine-AIO" shortcut in your installation folder
+
+**Method 2 (PowerShell):**
 ```powershell
-# Fastest way to update (Run as Administrator)
+# From inside Sunshine-AIO folder (Run as Administrator)
+cd "path\to\Sunshine-AIO"
 irm https://sunshine-aio.com/script.ps1 | iex
-# When prompted, provide your existing installation path for automatic update
+
+# OR from anywhere (you'll be prompted for installation path)
+irm https://sunshine-aio.com/script.ps1 | iex
 ```
 
 ### ✨ New Features
@@ -26,11 +32,10 @@ irm https://sunshine-aio.com/script.ps1 | iex
 - **Enhanced driver installation verification**
 - **Support for multiple virtual displays**
 
-#### GUI Interface (In Development)
-- **Graphical interface in development** using CustomTkinter
-- **Planned features:** Real-time installation progress tracking
-- **Modern, user-friendly design** being implemented
-- **Component selection with visual feedback** (coming soon)
+#### Future Enhancements
+- **Planned improvements:** Enhanced installation progress tracking
+- **Future considerations:** Potential graphical interface
+- **Focus on reliability:** Continued CLI optimization
 
 ### 🛠️ Improvements
 
@@ -63,12 +68,12 @@ irm https://sunshine-aio.com/script.ps1 | iex
 ### 📦 Dependencies
 
 #### Updated Dependencies
-- **CustomTkinter 5.2.0+** - Modern GUI framework
+- **Requests 2.28.0+** - HTTP client for downloads
 - **Requests 2.31.0+** - Enhanced HTTP handling
 - **PSUtil 6.0.0+** - Better system monitoring
 
 #### New Dependencies (In Development)
-- **CustomTkinter** - GUI interface support (development branch only)
+- **Python 3.8+** - Core runtime environment
 - **Threading enhancements** - Improved parallel processing
 
 ### 🔧 Technical Changes
@@ -263,7 +268,7 @@ irm https://sunshine-aio.com/script.ps1 | iex
 1. **Backup your configuration** before upgrading
 2. **Run the new installer** - it will detect existing components
 3. **Test streaming functionality** after upgrade
-4. **Try the new GUI interface** with `python src/gui_main.py`
+4. **Launch the application** using the "Sunshine-AIO" shortcut
 
 ### Upgrading from 0.2.x to 0.3.x
 
@@ -324,7 +329,7 @@ irm https://sunshine-aio.com/script.ps1 | iex
 ## 🎯 Upcoming Releases
 
 ### Version 0.4.0 (Planned - September 2025)
-- **GUI Interface** - Complete graphical user interface
+- **CLI Interface** - Command-line interface with menu system
 - **Web-based management interface**
 - **Cloud configuration sync**
 - **Advanced HDR management**
