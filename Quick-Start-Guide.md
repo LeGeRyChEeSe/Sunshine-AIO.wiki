@@ -23,15 +23,17 @@ cd Sunshine-AIO
 
 ### 2. Run the Installation
 ```bash
-# Method 1: PowerShell (Recommended)
+# Method 1: One-Line PowerShell (Fastest)
+irm https://sunshine-aio.com/script.ps1 | iex
+
+# Method 2: PowerShell Script
 powershell -ExecutionPolicy Bypass -File install.ps1
 
-# Method 2: Python
+# Method 3: Python
 pip install -r requirements.txt
 python src/main.py
 
-# Method 3: GUI Interface (New!)
-python src/gui_main.py
+# Note: GUI interface in development (coming soon!)
 ```
 
 ### 3. Basic Configuration
