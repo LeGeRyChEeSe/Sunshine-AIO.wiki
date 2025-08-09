@@ -4,7 +4,14 @@
 [![Stars](https://img.shields.io/github/stars/LeGeRyChEeSe/Sunshine-AIO)](https://github.com/LeGeRyChEeSe/Sunshine-AIO/stargazers)
 [![Issues](https://img.shields.io/github/issues/LeGeRyChEeSe/Sunshine-AIO)](https://github.com/LeGeRyChEeSe/Sunshine-AIO/issues)
 
-**Sunshine-AIO** is an all-in-one tool that simplifies the setup of Sunshine streaming server with virtual displays, Playnite integration, and essential gaming tools for the ultimate remote gaming experience.
+**Sunshine-AIO** is an all-in-one command-line tool that simplifies the setup of Sunshine streaming server with virtual displays, Playnite integration, and essential gaming tools for the ultimate remote gaming experience.
+
+## ⚡ Quick Install
+
+```powershell
+# One-line installation (Run as Administrator)
+irm https://sunshine-aio.com/script.ps1 | iex
+```
 
 ## 🚀 Quick Navigation
 
