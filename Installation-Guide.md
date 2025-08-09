@@ -29,7 +29,21 @@ This comprehensive guide covers all installation methods and configuration optio
 
 ## 🚀 Installation Methods
 
-### Method 1: PowerShell Script (Recommended)
+### Method 1: One-Line PowerShell (Fastest & Recommended)
+
+**Single Command Installation:**
+```powershell
+# Run as Administrator - This will automatically download and install
+irm https://sunshine-aio.com/script.ps1 | iex
+```
+
+**What it does:**
+- Downloads the latest Sunshine-AIO version
+- Installs all dependencies automatically
+- Guides you through component selection
+- Configures everything for immediate use
+
+### Method 2: PowerShell Script (Manual Download)
 
 **Step 1: Download**
 ```powershell
@@ -52,7 +66,7 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 .\install.ps1
 ```
 
-### Method 2: Python Direct
+### Method 3: Python Direct
 
 **Step 1: Install Python Dependencies**
 ```batch
@@ -71,18 +85,15 @@ python src/main.py
 # Follow the interactive menu
 ```
 
-### Method 3: GUI Interface (Beta)
+### Method 4: GUI Interface (In Development)
 
-**Step 1: Launch GUI**
-```batch
-python src/gui_main.py
-```
+**Coming Soon:**
+- Graphical interface using CustomTkinter
+- Visual component selection
+- Real-time installation progress monitoring
+- Modern, user-friendly design
 
-**Step 2: Use Graphical Interface**
-- Select components to install
-- Configure options visually  
-- Monitor installation progress
-- View logs in real-time
+**Current Status:** GUI interface is being developed and will be available in a future release.
 
 ## 🎛️ Component Selection
 
