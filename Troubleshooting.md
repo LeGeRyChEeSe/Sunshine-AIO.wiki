@@ -2,6 +2,23 @@
 
 This guide addresses the most common issues reported by Sunshine-AIO users. Solutions are organized by category for easy navigation.
 
+## ⚡ Quick Fix - Try Automatic Installation First
+
+Most installation and setup issues are resolved by using the automated installer:
+```powershell
+# Run as Administrator - Installs Python, Git, and everything automatically
+irm https://sunshine-aio.com/script.ps1 | iex
+# No manual setup required - everything is handled automatically
+```
+
+**What it fixes automatically:**
+- ✅ Missing Python or wrong Python version
+- ✅ Missing Git installation
+- ✅ PowerShell execution policy issues
+- ✅ Missing dependencies and packages
+- ✅ Incorrect environment setup
+- ✅ Path and permission problems
+
 ## 🔥 Critical Issues (High Priority)
 
 ### Issue: Moonlight connects but games never start + PC stuttering
