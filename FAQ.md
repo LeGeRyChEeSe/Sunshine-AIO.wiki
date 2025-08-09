@@ -186,10 +186,17 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
 ### Q: How do I update Sunshine-AIO?
 **A:** 
-1. **Check current version:** Look at bottom of main menu
-2. **Download latest release:** GitHub releases page
-3. **Backup settings:** Export Sunshine configuration
-4. **Clean install recommended:** Uninstall old version first
+1. **Fastest method (Recommended):** 
+   ```powershell
+   irm https://sunshine-aio.com/script.ps1 | iex
+   ```
+   When prompted, provide your existing Sunshine-AIO installation path and the tool will automatically update.
+
+2. **Manual method:**
+   - Check current version: Look at bottom of main menu
+   - Download latest release: GitHub releases page
+   - Backup settings: Export Sunshine configuration
+   - Clean install recommended: Uninstall old version first
 
 ### Q: How do I completely uninstall Sunshine-AIO?
 **A:** Use the built-in uninstaller:
