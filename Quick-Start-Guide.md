@@ -9,34 +9,35 @@ Get Sunshine-AIO running in just 5 minutes! This guide covers the essential step
 - **Stable internet connection**
 - **Moonlight client** on your streaming device
 
+*Note: Python and Git will be automatically installed if not present*
+
 ## 🚀 Installation Steps
 
-### 1. Download Sunshine-AIO
-```bash
-# Clone the repository
-git clone https://github.com/LeGeRyChEeSe/Sunshine-AIO.git
-cd Sunshine-AIO
-
-# Or download the latest release
-# https://github.com/LeGeRyChEeSe/Sunshine-AIO/releases
+### 1. One-Line Installation (Recommended)
+```powershell
+# Run as Administrator - This does everything automatically
+irm https://sunshine-aio.com/script.ps1 | iex
 ```
 
-### 2. Run the Installation
+**What the script does automatically:**
+- ✅ Checks and installs Python 3.8+ if needed
+- ✅ Checks and installs Git if needed
+- ✅ Downloads the latest Sunshine-AIO from GitHub
+- ✅ Creates Python virtual environment
+- ✅ Installs all required packages
+- ✅ Sets up project structure and shortcuts
+- ✅ Guides you through component selection
+
+### 2. Alternative: Manual Installation
 ```bash
-# Method 1: One-Line PowerShell (Fastest)
-irm https://sunshine-aio.com/script.ps1 | iex
-
-# Method 2: PowerShell Script
-powershell -ExecutionPolicy Bypass -File install.ps1
-
-# Method 3: Python
-pip install -r requirements.txt
-python src/main.py
+# Only if you prefer manual setup
+# Download from: https://github.com/LeGeRyChEeSe/Sunshine-AIO/releases
+# Extract and run: python src/main.py
 
 # Note: GUI interface in development (coming soon!)
 ```
 
-### 3. Basic Configuration
+### 2. Basic Configuration
 When prompted, select these components for a quick setup:
 
 - ✅ **Sunshine** (Required)
@@ -45,7 +46,7 @@ When prompted, select these components for a quick setup:
 - ⏹️ **Playnite** (Skip for now)
 - ⏹️ **Playnite Watcher** (Skip for now)
 
-### 4. Configure Sunshine
+### 3. Configure Sunshine
 1. Open **Sunshine Web UI**: `https://localhost:47990`
 2. Set a **username and password**
 3. Add your first application:
@@ -55,7 +56,7 @@ When prompted, select these components for a quick setup:
    Working Directory: C:\
    ```
 
-### 5. Connect with Moonlight
+### 4. Connect with Moonlight
 1. Install **Moonlight** on your client device
 2. **Scan for PC** or enter your host IP manually
 3. **Pair** using the PIN displayed in Sunshine
