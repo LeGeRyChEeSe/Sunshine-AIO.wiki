@@ -9,12 +9,15 @@
 
 It eliminates the manual setup complexity and provides a complete streaming solution out of the box.
 
-### Q: Do I need to uninstall existing Sunshine before using Sunshine-AIO?
-**A:** No, but it's recommended for a clean setup. Sunshine-AIO includes a comprehensive uninstaller:
-```python
-python src/main.py
-# Choose "Uninstall components"
+### Q: Do I need to install Python or Git before using Sunshine-AIO?
+**A:** No! The PowerShell installation script automatically handles everything:
+```powershell
+irm https://sunshine-aio.com/script.ps1 | iex
 ```
+This will automatically install Python 3.8+, Git, and all required dependencies.
+
+### Q: Do I need to uninstall existing Sunshine before using Sunshine-AIO?
+**A:** No, but it's recommended for a clean setup. The installation script can detect and integrate existing installations, or you can use the built-in uninstaller after installation.
 
 ### Q: Which Windows versions are supported?
 **A:** 
