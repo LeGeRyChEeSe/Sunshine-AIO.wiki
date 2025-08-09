@@ -10,6 +10,7 @@
 
 ```powershell
 # One-line installation (Run as Administrator)
+# Installs Python, Git, and everything needed automatically
 irm https://sunshine-aio.com/script.ps1 | iex
 ```
 
