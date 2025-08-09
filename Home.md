@@ -4,15 +4,21 @@
 [![Stars](https://img.shields.io/github/stars/LeGeRyChEeSe/Sunshine-AIO)](https://github.com/LeGeRyChEeSe/Sunshine-AIO/stargazers)
 [![Issues](https://img.shields.io/github/issues/LeGeRyChEeSe/Sunshine-AIO)](https://github.com/LeGeRyChEeSe/Sunshine-AIO/issues)
 
-**Sunshine-AIO** is an all-in-one command-line tool that simplifies the setup of Sunshine streaming server with virtual displays, Playnite integration, and essential gaming tools for the ultimate remote gaming experience.
+**Sunshine-AIO** is an all-in-one automation tool for Windows that simplifies game streaming setup. It automatically installs and configures Sunshine streaming server, virtual display drivers, game library managers, and essential streaming tools for the perfect remote gaming experience.
 
-## ⚡ Quick Install
+## ⚡ One-Line Installation
 
 ```powershell
-# One-line installation (Run as Administrator)
-# Installs Python, Git, and everything needed automatically
+# Run as Administrator - Automatically installs all dependencies and components
 irm https://sunshine-aio.com/script.ps1 | iex
 ```
+
+**What this script does:**
+- ✅ Installs Python and Git if needed
+- ✅ Downloads latest Sunshine-AIO
+- ✅ Creates virtual environment
+- ✅ Guides you through component selection
+- ✅ Configures everything automatically
 
 ## 🚀 Quick Navigation
 
@@ -34,7 +40,7 @@ irm https://sunshine-aio.com/script.ps1 | iex
 - **[Development Setup](Development-Setup)** - Contributing guidelines
 
 ### 📝 Release Information
-- **[Latest Release Notes](Release-Notes)** - What's new in v0.3.2
+- **[Latest Release Notes](Release-Notes)** - What's new in latest version
 - **[Migration Guide](Migration-Guide)** - Upgrading from older versions
 - **[Changelog](Changelog)** - Complete version history
 
@@ -60,4 +66,4 @@ irm https://sunshine-aio.com/script.ps1 | iex
 We welcome contributions! See our [Development Setup](Development-Setup) guide to get started.
 
 ---
-*Last updated: [Current Date] | Sunshine-AIO v0.3.2*
+*Visit [sunshine-aio.com](https://sunshine-aio.com) for the latest installation script*

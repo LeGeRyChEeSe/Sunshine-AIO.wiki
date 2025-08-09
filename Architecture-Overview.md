@@ -1,339 +1,201 @@
 # Architecture Overview
 
-Technical overview of Sunshine-AIO's system architecture, components, and design patterns.
+Technical overview of Sunshine-AIO's system design and component architecture.
 
 ## 🏗️ System Architecture
 
 ### High-Level Design
 
+Sunshine-AIO is a Python-based automation tool that orchestrates the installation and configuration of multiple streaming components:
+
 ```mermaid
 graph TB
-    User[User Interface] --> Core[Core Application]
-    Core --> Config[Configuration Manager]
-    Core --> Install[Installation Manager]
-    Core --> Track[Installation Tracker]
+    User[User] --> Script[PowerShell Installer]
+    Script --> Python[Python Environment]
+    Python --> Core[Sunshine-AIO Core]
     
-    Config --> DM[Download Manager]
-    Install --> Comp[Component Installers]
-    Track --> JSON[JSON Storage]
+    Core --> Sunshine[Sunshine Server]
+    Core --> VDD[Virtual Display Driver]
+    Core --> SVM[Sunshine Virtual Monitor]
+    Core --> Playnite[Playnite + Watcher]
     
-    Comp --> Sun[Sunshine Installer]
-    Comp --> VDD[VDD Installer]  
-    Comp --> SVM[SVM Installer]
-    Comp --> Play[Playnite Installer]
-    
-    Sun --> Service[Windows Service]
-    VDD --> Driver[Display Driver]
+    Sunshine --> Client[Moonlight Clients]
+    VDD --> Display[Virtual Displays]
     SVM --> Scripts[PowerShell Scripts]
-    Play --> Apps[Game Applications]
+    Playnite --> Games[Game Libraries]
 ```
 
-### Core Components
-
-#### 1. **Application Core** (`src/main.py`)
-- **Entry point** for CLI interface
-- **Menu system** navigation and user interaction
-- **Component orchestration** and workflow management
-- **Error handling** and user feedback
-
-#### 2. **GUI Interface** (`src/gui/`)
-- **Modern UI** using CustomTkinter
-- **Real-time progress** tracking and logging
-- **Component selection** with visual feedback
-- **Cross-platform** compatibility layer
-
-#### 3. **Configuration System** (`src/misc/Config.py`)
-```python
-class Config:
-    def __init__(self):
-        self._sr = SystemRequests()
-        self._tracker = InstallationTracker()
-        
-    def _download_file(self, url, name_filter=""):
-        # Secure download with verification
-        
-    def _extract_archive(self, archive_path, destination):
-        # Archive extraction with safety checks
-```
-
-## 🔧 Component Architecture
-
-### Installation Tracker System
-
-**Purpose:** Track all installed components for complete uninstallation
-
-```python
-class InstallationTracker:
-    def __init__(self, base_path: str):
-        self.tracker_file = "installation_tracker.json"
-        self.installations = self._load_installations()
-        
-    def track_installation(self, component: str, path: str, metadata: dict):
-        """Record installation details for later removal"""
-        
-    def get_all_installation_paths(self, component: str) -> List[str]:
-        """Retrieve all paths for a component"""
-```
-
-**Data Structure:**
-```json
-{
-  "sunshine": {
-    "install_path": "C:\\Program Files\\Sunshine",
-    "install_date": "2025-08-05T16:22:11.723976",
-    "version": "latest",
-    "installer_type": "official_installer",
-    "files_created": ["C:\\Program Files\\Sunshine"],
-    "registry_entries": ["HKEY_LOCAL_MACHINE\\..."],
-    "services_created": ["SunshineService"],
-    "drivers_installed": []
-  }
-}
-```
-
-### Component Installers
-
-#### Sunshine Installer
-```python
-def install_sunshine(self) -> bool:
-    """
-    1. Download official installer
-    2. Execute with silent parameters
-    3. Configure Windows service
-    4. Set up firewall rules
-    5. Track installation artifacts
-    """
-```
-
-#### Virtual Display Driver (VDD)
-```python
-def install_vdd(self) -> bool:
-    """
-    1. Download VDD Control package
-    2. Extract to tools directory
-    3. Launch VDD Control UI
-    4. Guide user through driver installation
-    5. Verify virtual display creation
-    """
-```
-
-#### Sunshine Virtual Monitor (SVM)
-```python
-def install_sunshine_virtual_monitor(self) -> bool:
-    """
-    1. Download SVM from GitHub
-    2. Install Windows Display Manager module
-    3. Configure Multi Monitor Tool
-    4. Set up VSync Toggle utility
-    5. Create PowerShell management scripts
-    """
-```
-
-## 📁 Directory Structure
-
-```
-Sunshine-AIO/
-├── src/                          # Source code
-│   ├── main.py                   # CLI entry point
-│   ├── gui_main.py              # GUI entry point
-│   ├── gui/                     # GUI components
-│   │   ├── main_window.py       # Main application window
-│   │   ├── pages/              # Individual UI pages
-│   │   └── adapters/           # Business logic adapters
-│   ├── misc/                    # Core modules
-│   │   ├── Config.py           # Download and configuration
-│   │   ├── SystemRequests.py   # System operations
-│   │   ├── InstallationTracker.py # Installation tracking
-│   │   ├── Uninstaller.py      # Removal system
-│   │   ├── MenuHandler.py      # CLI menu logic
-│   │   └── Logger.py           # Logging system
-│   └── tools/                   # Downloaded components
-├── requirements.txt             # Python dependencies
-├── install.ps1                 # PowerShell installer
-└── README.md                   # Project documentation
-```
-
-## 🔄 Data Flow
-
-### Installation Workflow
+### Installation Flow
 
 ```mermaid
 sequenceDiagram
     participant U as User
-    participant M as Main
-    participant C as Config
-    participant T as Tracker
-    participant S as System
+    participant PS as PowerShell Script
+    participant P as Python
+    participant C as Components
     
-    U->>M: Select components
-    M->>C: Initialize installation
-    C->>C: Download components
-    C->>S: Execute installers
-    C->>T: Track installation
-    T->>T: Save metadata
-    C->>M: Report success
-    M->>U: Display results
+    U->>PS: Execute installation command
+    PS->>PS: Install Python/Git if needed
+    PS->>P: Create virtual environment
+    P->>P: Download Sunshine-AIO
+    P->>U: Present component menu
+    U->>P: Select components
+    P->>C: Install selected components
+    C->>U: Configuration complete
 ```
 
-### Component Dependencies
+## 🔧 Core Components
 
-```mermaid
-graph TD
-    Sun[Sunshine] --> Base[Base System]
-    VDD[Virtual Display Driver] --> Base
-    SVM[Sunshine Virtual Monitor] --> VDD
-    SVM --> MMT[Multi Monitor Tool]
-    SVM --> VST[VSync Toggle]
-    Play[Playnite] --> Base
-    PW[Playnite Watcher] --> Play
-    PW --> Sun
+### 1. Installation Automation
+- **PowerShell Web Script**: Entry point from sunshine-aio.com
+- **Python Environment**: Isolated virtual environment for dependencies
+- **Component Installers**: Automated downloaders and installers
+- **Configuration Managers**: Setup and configuration automation
+
+### 2. Sunshine Streaming Server
+- **Official Sunshine**: Main streaming server application
+- **Windows Service**: Background service for continuous operation
+- **Web Interface**: Configuration UI at https://localhost:47990
+- **Application Management**: Game and app launching system
+
+### 3. Virtual Display System
+- **IDD Sample Driver**: Microsoft's virtual display driver
+- **VDD Control**: GUI tool for driver management
+- **Display Profiles**: Custom resolution and HDR configurations
+- **Multi-monitor Support**: Multiple virtual displays
+
+### 4. Game Library Integration
+- **Playnite**: Universal game library manager
+- **Platform Support**: Steam, Epic, GOG, Xbox Game Pass, etc.
+- **Fullscreen Mode**: Controller-optimized interface
+- **Playnite Watcher**: Streaming integration enhancements
+
+## 📁 Project Structure
+
+```
+Sunshine-AIO/
+├── src/                          # Python source code
+│   ├── main.py                   # Main entry point
+│   ├── misc/                     # Core modules
+│   │   ├── Config.py             # Download and installation
+│   │   ├── SystemRequests.py     # System operations
+│   │   ├── MenuHandler.py        # User interface
+│   │   └── variables/            # Configuration data
+│   └── tools/                    # Downloaded components
+├── requirements.txt              # Python dependencies
+├── install.ps1                   # Local PowerShell installer
+└── README.md                     # Documentation
 ```
 
-## 🛡️ Security Architecture
+## 🔄 Component Integration
 
-### Download Security
-```python
-def _download_file(self, url: str, from_github: bool = False):
-    """
-    Security measures:
-    1. URL validation and whitelist
-    2. HTTPS enforcement
-    3. Certificate verification
-    4. File integrity checks
-    5. Malware scanning integration
-    """
+### Installation Tracking
+Sunshine-AIO maintains detailed records of all installed components:
+- Installation paths and metadata
+- Registry entries and services created
+- Files and directories added
+- Rollback information for clean uninstall
+
+### Configuration Management
+- **Sunshine**: Automatic service configuration and firewall setup
+- **VDD**: Driver installation and virtual display creation
+- **Playnite**: Fullscreen mode optimization for streaming
+- **Integration**: Cross-component configuration coordination
+
+## 🌐 Network Architecture
+
+### Local Network Streaming
+```
+Host PC (Sunshine-AIO)          Client Device (Moonlight)
+├── Sunshine Service            ├── Moonlight Client
+├── Port 47989 (Stream)    ←────├── Stream Reception
+├── Port 47990 (Web UI)         ├── Input Capture
+└── Virtual Display             └── Audio/Video Output
 ```
 
-### Execution Security
-- **Administrator privilege validation**
-- **Digital signature verification** for executables
-- **Sandboxed execution** where possible
-- **Registry backup** before modifications
-- **Rollback capabilities** on failure
+### Internet Streaming (Optional)
+- **Port Forwarding**: Router configuration for external access
+- **Dynamic DNS**: Domain mapping for remote connections
+- **Authentication**: Secure access with certificates and passwords
+- **Encryption**: HTTPS/TLS for all communications
 
-### Data Privacy
-- **No telemetry collection**
-- **Local configuration storage**
-- **Secure credential handling**
-- **User consent** for all operations
+## 🛡️ Security Design
 
-## 🔌 Plugin Architecture
+### Installation Security
+- **Verified Downloads**: Official sources with integrity checking
+- **Administrator Privileges**: Required only for system components
+- **Isolated Environment**: Python virtual environment isolation
+- **Clean Uninstall**: Complete removal tracking
 
-### Extendable Design
-```python
-class ComponentInstaller:
-    """Base class for component installers"""
-    
-    def download(self) -> bool:
-        raise NotImplementedError
-        
-    def install(self) -> bool:
-        raise NotImplementedError
-        
-    def configure(self) -> bool:
-        raise NotImplementedError
-        
-    def verify(self) -> bool:
-        raise NotImplementedError
-```
-
-### Adding New Components
-1. **Inherit from ComponentInstaller**
-2. **Implement required methods**
-3. **Register in component registry**
-4. **Add to GUI interface**
-5. **Update documentation**
-
-## 📊 Configuration Management
-
-### Configuration Layers
-```python
-# Default configuration
-DEFAULT_CONFIG = {
-    "sunshine": {
-        "port": 47989,
-        "cert_path": "sunshine.cert",
-        "key_path": "sunshine.key"
-    }
-}
-
-# User configuration override
-USER_CONFIG = "config/user_config.json"
-
-# Runtime configuration
-RUNTIME_CONFIG = "temp/runtime_config.json"
-```
-
-### Settings Persistence
-- **JSON configuration files**
-- **Windows Registry integration** (when needed)
-- **Environment variable support**
-- **Command-line parameter override**
-
-## 🧪 Testing Architecture
-
-### Unit Testing Structure
-```
-tests/
-├── unit/                    # Unit tests
-│   ├── test_config.py      # Configuration tests
-│   ├── test_installer.py   # Installation tests
-│   └── test_tracker.py     # Tracking tests
-├── integration/            # Integration tests
-│   ├── test_download.py    # Download functionality
-│   └── test_services.py    # Service management
-└── fixtures/               # Test data
-    ├── mock_installers/    # Mock installer files
-    └── test_configs/       # Test configurations
-```
-
-### Testing Strategy
-- **Mocked external dependencies**
-- **Isolated test environments**
-- **Automated CI/CD integration**
-- **Performance benchmarking**
+### Runtime Security
+- **Service Security**: Sunshine runs as Windows service
+- **Network Security**: Encrypted communications by default
+- **Access Control**: Authentication for remote connections
+- **Certificate Management**: Automatic SSL certificate generation
 
 ## 🚀 Performance Considerations
 
-### Download Optimization
-```python
-def _download_with_resume(self, url: str, path: str):
-    """
-    Performance features:
-    1. Resume interrupted downloads
-    2. Parallel chunk downloading
-    3. Bandwidth throttling options
-    4. Progress reporting
-    """
-```
+### Streaming Optimization
+- **Hardware Encoding**: Automatic GPU encoder detection (NVENC/AMF)
+- **Network Adaptation**: Bitrate adjustment based on connection
+- **Low Latency**: Optimized capture and encoding pipeline
+- **Multi-client Support**: Virtual display separation
 
-### Memory Management
-- **Lazy loading** of components
-- **Stream processing** for large files
-- **Garbage collection** optimization
-- **Resource cleanup** on exit
+### System Efficiency
+- **Minimal Footprint**: Python virtual environment isolation
+- **Background Operation**: Windows service for always-on streaming
+- **Resource Management**: Automatic cleanup and optimization
+- **Update System**: Incremental updates without full reinstall
 
-### Caching Strategy
-- **Downloaded file caching**
-- **Configuration caching**
-- **Metadata caching**
-- **Cache invalidation** logic
+## 🔮 Technology Stack
 
-## 🔮 Future Architecture Plans
+### Core Technologies
+- **Python 3.8+**: Main automation language
+- **PowerShell**: Windows integration and scripting
+- **Sunshine**: C++ streaming server (NVIDIA GameStream protocol)
+- **Moonlight**: Client applications (various platforms)
 
-### Planned Enhancements
-1. **Microservice architecture** for better modularity
-2. **Plugin system** for community components
-3. **Web-based management** interface
-4. **Cloud configuration sync**
-5. **Automated updates** system
+### Supporting Components
+- **IDD Sample Driver**: Microsoft virtual display driver
+- **Playnite**: C# game library manager
+- **Multi Monitor Tool**: Display management utility
+- **Various PowerShell Scripts**: Display automation
 
-### Scalability Considerations
-- **Multi-user support** for shared systems
-- **Network deployment** capabilities
-- **Configuration templates**
-- **Bulk installation** tools
+## 📊 Data Flow
+
+### Installation Process
+1. **Web Script Download**: PowerShell downloads from sunshine-aio.com
+2. **Environment Setup**: Python and Git installation if needed
+3. **Repository Clone**: Latest Sunshine-AIO from GitHub
+4. **Component Selection**: User chooses installation components
+5. **Automated Installation**: Each component installer runs
+6. **Configuration**: Automatic setup and optimization
+7. **Verification**: Test installations and create shortcuts
+
+### Streaming Operation
+1. **Service Start**: Sunshine service begins on Windows boot
+2. **Client Connection**: Moonlight discovers and connects to host
+3. **Authentication**: Certificate and password verification
+4. **Display Capture**: Virtual or physical display streaming
+5. **Encoding**: Hardware-accelerated video compression
+6. **Network Transmission**: Encrypted stream to client
+7. **Input Relay**: Client input sent back to host
+
+## 🔧 Extensibility
+
+### Adding New Components
+The architecture supports easy addition of new streaming components:
+1. **Component Class**: Implement standard installer interface
+2. **Menu Integration**: Add to component selection menu
+3. **Configuration**: Define setup and optimization parameters
+4. **Testing**: Verify integration with existing components
+
+### Future Enhancements
+- **GUI Interface**: Visual installer and configuration tool
+- **Cloud Integration**: Remote configuration and monitoring
+- **Plugin System**: Community-contributed components
+- **Advanced Analytics**: Performance monitoring and optimization
 
 ---
 
-*For implementation details, see the [API Reference](API-Reference) and [Development Setup](Development-Setup) guides.*
+*For implementation details, see the source code at [GitHub](https://github.com/LeGeRyChEeSe/Sunshine-AIO)*

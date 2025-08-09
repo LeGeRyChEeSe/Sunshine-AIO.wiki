@@ -2,22 +2,19 @@
 
 This guide addresses the most common issues reported by Sunshine-AIO users. Solutions are organized by category for easy navigation.
 
-## ⚡ Quick Fix - Try Automatic Installation First
+## ⚡ First Step - Try Reinstalling
 
-Most installation and setup issues are resolved by using the automated installer:
+Most issues are resolved by running the installer again:
 ```powershell
-# Run as Administrator - Installs Python, Git, and everything automatically
+# Run as Administrator
 irm https://sunshine-aio.com/script.ps1 | iex
-# No manual setup required - everything is handled automatically
 ```
 
-**What it fixes automatically:**
-- ✅ Missing Python or wrong Python version
-- ✅ Missing Git installation
-- ✅ PowerShell execution policy issues
+**Fixes automatically:**
+- ✅ Missing or incorrect Python/Git versions
+- ✅ PowerShell execution policy problems
 - ✅ Missing dependencies and packages
-- ✅ Incorrect environment setup
-- ✅ Path and permission problems
+- ✅ Environment and permission issues
 
 ## 🔥 Critical Issues (High Priority)
 
@@ -111,132 +108,119 @@ irm https://sunshine-aio.com/script.ps1 | iex
 
 ## 🛠️ Installation Issues (Medium Priority)
 
-### Issue: Installer script fails and window closes immediately
-**Symptoms:** PowerShell window flashes and closes, no error visible.
+### Issue: Installation script closes immediately
+**Symptoms:** PowerShell window flashes and closes without visible error.
 
 **Solutions:**
-1. **Run with Debug Mode:**
+1. **Debug Mode:**
    ```powershell
-   powershell -NoExit -ExecutionPolicy Bypass -File install.ps1
+   powershell -NoExit -ExecutionPolicy Bypass
+   irm https://sunshine-aio.com/script.ps1 | iex
    ```
 
-2. **Check Python Installation:**
+2. **Check Prerequisites:**
    ```batch
-   python --version
-   pip --version
+   python --version  # Should be 3.8+
    ```
 
-3. **Manual Installation:**
-   ```batch
-   pip install -r requirements.txt
-   python src/main.py
-   ```
+3. **Alternative:** Download and run manually from GitHub releases
 
 ### Issue: Virtual Display Driver not working
-**Symptoms:** No virtual display appears in display settings.
+**Symptoms:** No virtual display appears in Windows Display Settings.
 
 **Solutions:**
-1. **Verify VDD Installation:**
+1. **Check Installation:**
    ```powershell
-   Get-PnpDevice -Class "Display" | Select-Object FriendlyName, Status
+   Get-PnpDevice -Class "Display" | Where-Object {$_.FriendlyName -like "*Virtual*"}
    ```
 
-2. **Manual VDD Control:**
-   ```batch
-   cd "tools\VDD Control"
-   "VDD Control.exe"
-   # Click "Install Driver"
-   ```
+2. **Manual Install:**
+   - Navigate to `tools\VDD Control\` folder
+   - Run `VDD Control.exe` as Administrator
+   - Click "Install Driver"
 
-3. **Check Device Manager:**
-   - Open Device Manager
+3. **Verify in Device Manager:**
    - Look for "IDD HDR" under Display adapters
-   - If yellow warning, update driver
+   - If missing or error, restart PC and retry
 
-### Issue: PowerShell script execution blocked
-**Symptoms:** Scripts fail with "execution of scripts is disabled" error.
+### Issue: PowerShell execution blocked
+**Symptoms:** "Execution of scripts is disabled on this system" error.
 
 **Solutions:**
-1. **Fix Execution Policy:**
+1. **Fix Policy (Recommended):**
    ```powershell
-   # Run as Administrator
-   Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope LocalMachine
+   # Run PowerShell as Administrator
+   Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
    ```
 
-2. **Bypass for Single Script:**
+2. **One-time Bypass:**
    ```powershell
-   powershell -ExecutionPolicy Bypass -File .\install.ps1
+   powershell -ExecutionPolicy Bypass
+   irm https://sunshine-aio.com/script.ps1 | iex
    ```
 
 ## 🎮 Gaming & Streaming Issues
 
-### Issue: HDR not working on Steam Deck
-**Symptoms:** HDR games appear washed out or incorrect colors.
+### Issue: HDR not working properly
+**Symptoms:** HDR games appear washed out or have incorrect colors.
 
 **Solutions:**
-1. **Check Steam Deck HDR Support:**
-   - Steam Deck OLED: Supports HDR
-   - Steam Deck LCD: Limited HDR support
+1. **Check Client HDR Support:**
+   - Steam Deck OLED: Full HDR support
+   - Steam Deck LCD: Limited HDR
+   - Other devices: Varies by hardware
 
-2. **Sunshine HDR Configuration:**
-   ```json
-   {
-     "hdr": true,
-     "hdr_prep_cmd": "powershell.exe -file enable_hdr.ps1"
-   }
-   ```
-
-3. **Manual HDR Test:**
+2. **Enable HDR on Host:**
    - Windows Settings → Display → HDR
-   - Enable HDR manually
-   - Test with HDR content
+   - Enable "Use HDR"
+   - Test with HDR content first
 
-### Issue: Generic "error -1" when starting applications
-**Symptoms:** All applications fail with the same error code.
+3. **Sunshine Configuration:**
+   - Web UI → Configuration
+   - Enable HDR options
+   - Adjust HDR prep commands if needed
+
+### Issue: Applications fail with "error -1"
+**Symptoms:** Games/apps fail to launch from Moonlight with generic error.
 
 **Solutions:**
-1. **Check Application Paths:**
-   ```json
-   {
-     "name": "Steam",
-     "cmd": "C:\\Program Files (x86)\\Steam\\steam.exe",
-     "working-dir": "C:\\Program Files (x86)\\Steam"
-   }
-   ```
+1. **Verify Application Paths:**
+   - Check file paths in Sunshine Web UI
+   - Ensure executables exist at specified locations
+   - Use absolute paths, not relative
 
-2. **Test Command Manually:**
+2. **Test Manually:**
    ```batch
-   # Run the exact command from Sunshine config
+   # Test the exact command from Sunshine configuration
    "C:\Program Files (x86)\Steam\steam.exe" -bigpicture
    ```
 
-3. **Check Sunshine Logs:**
-   ```
-   Location: C:\ProgramData\Sunshine\sunshine.log
-   Look for: "Executing Do Cmd" and any error messages
-   ```
+3. **Check Logs:**
+   - Location: `C:\ProgramData\Sunshine\sunshine.log`
+   - Look for "Executing" entries and error messages
+   - Common issue: Incorrect file paths or permissions
 
 ## 🔧 Service & Configuration Issues
 
-### Issue: Configuration breaks after Sunshine restart
-**Symptoms:** Settings reset or applications disappear after service restart.
+### Issue: Configuration lost after restart
+**Symptoms:** Settings or applications disappear after Sunshine service restart.
 
 **Solutions:**
-1. **Verify Configuration Persistence:**
-   ```
-   Check: C:\ProgramData\Sunshine\config.json
-   Backup: Copy config files before restart
-   ```
+1. **Check Configuration File:**
+   - Location: `C:\ProgramData\Sunshine\`
+   - Backup config files before making changes
+   - Verify JSON syntax is correct
 
-2. **Service Restart Test:**
+2. **Service Test:**
    ```batch
+   # Restart Sunshine service
    net stop SunshineService
    net start SunshineService
    ```
 
-3. **Configuration Validation:**
-   - Sunshine Web UI → Configuration → Validate
-   - Fix any JSON syntax errors
+3. **Permissions:**
+   - Ensure Sunshine service has write access to config folder
+   - Run Sunshine as Administrator if needed
 
 ### Issue: Display settings don't persist
 **Symptoms:** Display configuration changes don't stick between sessions.
@@ -256,27 +240,30 @@ irm https://sunshine-aio.com/script.ps1 | iex
 
 ## 📊 Performance Optimization
 
-### Network Issues
-```
-Low latency settings:
-- Bitrate: 20-30 Mbps for 1080p
-- FPS: Match client display (usually 60)
-- Encoder: NVENC (NVIDIA) or AMF (AMD)
-```
+### Network Optimization
+**Optimal Settings for 1080p:**
+- **Bitrate:** 15-25 Mbps (adjust based on connection)
+- **FPS:** Match client display (usually 60)
+- **Encoder:** Hardware (NVENC/AMF) preferred over software
 
-### GPU Optimization
-```
-NVIDIA Settings:
+### GPU Settings
+**NVIDIA Control Panel:**
+- Power Management: "Prefer Maximum Performance"
 - Enable GPU Hardware Acceleration
-- Set Power Management to "Prefer Maximum Performance"
-- Disable Windows GPU Scheduler if issues persist
-```
+- Disable Windows GPU Scheduling if problems occur
 
-### System Performance
+**AMD Settings:**
+- Enable Hardware Acceleration
+- Set GPU to High Performance mode
+
+### System Tweaks
 ```powershell
-# Disable Windows Game Mode if causing issues
-Get-ItemProperty -Path "HKCU:\Software\Microsoft\GameBar" -Name "AutoGameModeEnabled"
+# Optimize for streaming performance
+# Disable Game Mode if causing issues
 Set-ItemProperty -Path "HKCU:\Software\Microsoft\GameBar" -Name "AutoGameModeEnabled" -Value 0
+
+# Set High Performance power plan
+powercfg.exe -s 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c
 ```
 
 ## 🆘 Getting Additional Help
@@ -295,10 +282,11 @@ Service log: Windows Event Viewer → Applications and Services → Sunshine
 ```
 
 ### Before Reporting Issues
-1. **Check existing issues:** [GitHub Issues](https://github.com/LeGeRyChEeSe/Sunshine-AIO/issues)
-2. **Collect logs:** Include relevant log snippets
-3. **System specs:** OS version, GPU, network setup
-4. **Reproduction steps:** Exact steps to reproduce the issue
+1. **Search existing issues:** [GitHub Issues](https://github.com/LeGeRyChEeSe/Sunshine-AIO/issues)
+2. **Include logs:** Sunshine logs from `C:\ProgramData\Sunshine\sunshine.log`
+3. **System info:** Windows version, GPU model, network setup
+4. **Steps to reproduce:** Clear instructions to recreate the problem
+5. **What you tried:** List troubleshooting steps already attempted
 
 ---
 *If your issue isn't covered here, please [create a new issue](https://github.com/LeGeRyChEeSe/Sunshine-AIO/issues/new) with detailed information.*

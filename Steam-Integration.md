@@ -1,6 +1,6 @@
-# Steam Integration Guide
+# Steam Integration
 
-Complete guide for optimizing Steam with Sunshine-AIO for the best PC gaming streaming experience.
+Optimize Steam for streaming with Sunshine-AIO for the best PC gaming experience.
 
 ## 🎯 Overview
 
@@ -12,204 +12,169 @@ Steam provides excellent streaming integration with:
 
 ## 🚀 Basic Steam Setup
 
-### Steam Installation and Login
+### Steam Setup
 
-**Download and Install Steam:**
-```
-1. Visit steamcommunity.com/
-2. Download Steam installer
-3. Install to default location (C:\Program Files (x86)\Steam\)
-4. Login with your Steam account
-5. Enable Steam Guard for security
-```
+**Installation:**
+1. Download from [store.steampowered.com](https://store.steampowered.com)
+2. Install to default location: `C:\Program Files (x86)\Steam\`
+3. Login and enable Steam Guard
 
-**Essential Steam Settings:**
+**Recommended Settings:**
 ```
 Steam → Settings → General:
-✅ Run Steam when my computer starts
-✅ Start Steam in Big Picture Mode (optional)
-✅ Enable hardware acceleration when available
-✅ Automatically keep games up to date
+✅ Run Steam when computer starts
+✅ Enable hardware acceleration
+✅ Keep games updated automatically
 ```
 
 ### Adding Steam to Sunshine
 
-**Steam Big Picture Mode (Recommended):**
+**Steam Big Picture (Recommended for streaming):**
 ```json
 {
   "name": "Steam Big Picture",
   "cmd": "C:\\Program Files (x86)\\Steam\\steam.exe",
   "args": "-bigpicture",
-  "working-dir": "C:\\Program Files (x86)\\Steam",
-  "prep-cmd": [],
-  "detached": []
+  "working-dir": "C:\\Program Files (x86)\\Steam"
 }
 ```
 
-**Regular Steam Interface:**
+**Desktop Steam:**
 ```json
 {
   "name": "Steam Desktop",
   "cmd": "C:\\Program Files (x86)\\Steam\\steam.exe", 
-  "working-dir": "C:\\Program Files (x86)\\Steam",
-  "prep-cmd": [],
-  "detached": []
+  "working-dir": "C:\\Program Files (x86)\\Steam"
 }
 ```
 
-**Individual Steam Games:**
+**Individual Games (using Steam App ID):**
 ```json
 {
-  "name": "Cyberpunk 2077",
-  "cmd": "steam://launch/1091500",
-  "prep-cmd": [],
-  "detached": []
+  "name": "Game Name",
+  "cmd": "steam://launch/[STEAM_APP_ID]"
 }
 ```
 
 ## 🎮 Big Picture Mode Optimization
 
-### Interface Configuration
+### Big Picture Optimization
 
-**Big Picture Settings:**
+**Interface Settings:**
 ```
-Settings → Interface:
-- Start Steam in Big Picture Mode: Personal preference
-- Use Big Picture overlay when using controller: ✅
-- Show notification when friends come online: ❌ (reduces distractions)
-- Display web browser home page on startup: ❌
-```
-
-**Library View Optimization:**
-```
-Library → View Options:
-- Show games: All games
-- Sort by: Recently played / Name
-- Show only installed games: ✅ (for faster browsing)
-- Collections: Organize games by genre/type
+Big Picture → Settings → Interface:
+✅ Use Big Picture overlay with controller
+❌ Show friend notifications (reduces distractions)
+❌ Display web browser on startup
 ```
 
-### Controller Configuration
-
-**Steam Input Setup:**
+**Library Organization:**
 ```
-Settings → Controller → General Controller Settings:
+Library Settings:
+- Show only installed games: ✅
+- Sort by: Recently played or Name
+- Use Collections to organize by genre
+- Hide non-gaming software
+```
+
+### Controller Setup
+
+**Enable Controller Support:**
+```
+Big Picture → Settings → Controller:
 ✅ Xbox Configuration Support
-✅ PlayStation Configuration Support  
-✅ Nintendo Switch Pro Configuration Support
+✅ PlayStation Configuration Support
+✅ Switch Pro Configuration Support
 ✅ Generic Gamepad Configuration Support
 ```
 
-**Desktop Configuration:**
-```
-Settings → Controller → Desktop Configuration:
-- Template: "Web Browser" or "Desktop"
-- Right Trackpad: Mouse
-- Left Trackpad: Scroll Wheel
-- Shoulder buttons: Left/Right click
-```
+**Desktop Controls (for Steam Deck/similar):**
+- Right pad: Mouse
+- Left pad: Scroll wheel
+- Shoulder buttons: Left/right click
+- Menu button: ESC key
 
-## 🎯 Steam Input for Streaming
+## 🎯 Steam Input Benefits
 
-### Universal Controller Support
+**Why Steam Input is great for streaming:**
+- Universal controller compatibility
+- Per-game customizable layouts
+- Community-shared configurations
+- Mouse/keyboard emulation
+- Advanced features (gyro, touch pads)
 
-**Benefits of Steam Input:**
-- **Any controller works** with any game
-- **Customizable layouts** per game
-- **Community configurations** for popular games
-- **Mouse and keyboard emulation**
-- **Advanced features** like gyro controls
+### Common Controller Layouts
 
-### Controller Templates
+**FPS/Action Games:**
+- Left Stick: WASD movement
+- Right Stick: Mouse look
+- Triggers: Fire/Aim
+- Face Buttons: Jump, Use, Reload, etc.
 
-**Action Games Template:**
-```
-Left Stick: WASD movement
-Right Stick: Mouse look
-Triggers: Left/Right mouse buttons
-Face Buttons: Space, E, F, Tab
-D-Pad: Number keys (1-4)
-Menu Button: ESC
-View Button: M (Map)
-```
+**Racing Games:**
+- Left Stick: Steering (analog)
+- Right Trigger: Accelerate
+- Left Trigger: Brake
+- Face Buttons: Handbrake, Horn, etc.
 
-**Racing Games Template:**
-```
-Left Stick: Steering
-Right Trigger: Accelerate (analog)
-Left Trigger: Brake (analog)
-Right Bumper: Handbrake
-Face Buttons: Shift up/down, Horn, etc.
-```
+**Strategy Games:**
+- Trackpad: High-precision mouse
+- Shoulder Buttons: Left/Right click
+- Triggers: Mouse scroll
+- D-Pad: Hotkeys
 
-**Strategy Games Template:**
-```
-Right Trackpad: Mouse with high precision
-Left Stick: WASD (camera movement)
-Shoulder Buttons: Left/Right click
-Triggers: Mouse scroll
-D-Pad: Hotkeys (1-4)
-```
+### Using Community Configurations
 
-### Game-Specific Configurations
-
-**Popular Games with Great Steam Input:**
-- **Cyberpunk 2077** - Excellent controller + gyro aim
-- **Witcher 3** - Perfect controller template available
-- **Grand Theft Auto V** - Seamless driving/shooting switch
-- **Civilization VI** - Great strategy game controller support
-- **Rocket League** - Native controller support enhanced
+**Games with excellent Steam Input support:**
+- **Cyberpunk 2077** - Controller + gyro aiming
+- **The Witcher 3** - Comprehensive controller layouts
+- **GTA V** - Seamless driving/on-foot switching
+- **Civilization VI** - Strategy game controller optimization
 
 **Finding Community Configs:**
-```
-1. In-game: Hold Steam button
+1. In-game: Press and hold Steam button
 2. Controller Options → Browse Configs
 3. Select "Community" tab
-4. Sort by "Most Popular" or "Highest Rated"
-5. Import and test configuration
-```
+4. Sort by popularity or rating
+5. Import and customize as needed
 
 ## 🖥️ Display and Performance
 
-### Graphics Settings Optimization
+### Performance Optimization
 
-**Per-Game Settings:**
+**Game Launch Options (Properties → General):**
 ```
-Steam Library → Right-click game → Properties → General:
-Launch Options: Add performance flags
-- -fullscreen (force fullscreen)
-- -novid (skip intro videos)
-- -high (high CPU priority)
-- -threads 4 (use 4 CPU threads)
+-fullscreen     # Force fullscreen mode
+-novid          # Skip intro videos
+-high           # High CPU priority
+-threads 4      # Use 4 CPU threads
 ```
 
-**Steam Shader Pre-Caching:**
+**Shader Pre-Caching (recommended):**
 ```
 Steam → Settings → Shader Pre-Caching:
 ✅ Enable Shader Pre-Caching
-✅ Allow background processing of Vulkan shaders
-✅ Enable Shader Pre-Caching for OpenGL
-✅ Enable Shader Pre-Caching for DirectX
+✅ Allow background Vulkan processing
+✅ Enable for DirectX and OpenGL
 ```
 
-### Streaming-Optimized Settings
+### Streaming Optimization
 
-**For Better Streaming Performance:**
-```json
-{
-  "prep-cmd": [
-    "powershell.exe -command \"Get-Process | Where-Object {$_.ProcessName -eq 'steamwebhelper'} | Stop-Process -Force\"",
-    "reg add \"HKCU\\Software\\Valve\\Steam\" /v BigPictureInForeground /t REG_DWORD /d 1 /f"
-  ]
-}
-```
+**Reduce Background Processes:**
+- Close Steam friends chat
+- Disable Steam notifications
+- Pause downloads during streaming
+- Close Steam web browser tabs
 
-**Graphics Optimization Script:**
+**Windows Gaming Settings:**
 ```batch
-@echo off
-REM Optimize Windows for gaming
+# Disable Game Bar if it causes issues
 reg add "HKCU\Software\Microsoft\GameBar" /v "GameBarEnabled" /t REG_DWORD /d 0 /f
+
+# Enable Game Mode for performance
 reg add "HKCU\Software\Microsoft\GameBar" /v "AutoGameModeEnabled" /t REG_DWORD /d 1 /f
+
+# Set High Performance power plan
 powercfg.exe -s 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c
 ```
 
@@ -349,46 +314,35 @@ Solutions:
 4. Re-pair wireless controllers
 ```
 
-### Game Launch Issues
+### Game Launch Problems
 
-**Games Won't Start from Big Picture:**
-```
-Troubleshooting:
-1. Verify game installation integrity
-2. Check game compatibility with controller
-3. Disable Steam overlay temporarily
-4. Run Steam as administrator
-5. Check Windows compatibility settings
-```
+**Games Won't Start:**
+1. **Verify integrity** - Right-click game → Properties → Verify integrity
+2. **Check compatibility** - Ensure game supports controllers if needed
+3. **Disable overlay** - Temporarily disable Steam overlay
+4. **Admin privileges** - Run Steam as administrator
 
 **Performance Issues:**
-```
-Optimization:
-1. Lower in-game graphics settings
-2. Disable Steam overlay
-3. Close Steam chat and friends list
-4. Disable Steam broadcasting
-5. Use exclusive fullscreen mode
-```
+1. **Graphics settings** - Lower in-game quality settings
+2. **Disable features** - Turn off Steam overlay, broadcasting
+3. **Close extras** - Close friends list, chat windows
+4. **Fullscreen mode** - Use exclusive fullscreen when possible
 
 ## 📊 Performance Monitoring
 
 ### Steam Performance Tools
 
-**Built-in FPS Counter:**
+**FPS Counter:**
 ```
 Steam → Settings → In-Game:
-✅ Enable in-game FPS counter
-Position: Top-left corner
-High contrast color: ✅
+✅ Enable FPS counter (top-left recommended)
+✅ High contrast color for visibility
 ```
 
 **Performance Overlay:**
-```
-In-game: Shift + Tab → Performance
-Shows: FPS, Frame time, GPU usage, CPU usage
-Useful for: Identifying bottlenecks during streaming
-```
+- **Access:** Shift + Tab → Performance (in-game)
+- **Shows:** FPS, frame time, GPU/CPU usage
+- **Use for:** Identifying performance bottlenecks during streaming
 
 ### Third-Party Tools
 
@@ -402,38 +356,34 @@ Useful for: Identifying bottlenecks during streaming
 - **Optimize settings** based on similar hardware
 - **Identify upgrade** needs for better streaming
 
-## 🎯 Steam Streaming Best Practices
+## 🎯 Best Practices
 
-### Preparation Checklist
+### Pre-Streaming Checklist
 
-**Before Streaming Session:**
-```
-✅ Close unnecessary Steam friends chat
-✅ Disable Steam notifications
-✅ Set Steam to "Do Not Disturb"
-✅ Clear Steam download queue
-✅ Verify game updates are complete
+**Optimize Steam for streaming:**
+✅ Close Steam friends chat
+✅ Disable notifications (Do Not Disturb mode)
+✅ Pause/clear download queue
+✅ Ensure games are updated
 ✅ Test controller configuration
-```
+✅ Close unnecessary Steam windows
 
-### Optimization Tips
+### Optimization Settings
 
-**Network Optimization:**
+**Download Settings:**
 ```
 Steam → Settings → Downloads:
-- Limit bandwidth to games: 50% of total
-- Download region: Closest to your location
-- Only download updates when not in-game
+- Limit bandwidth during gameplay
+- Choose closest download region
+- Only update when not gaming
 ```
 
-**Resource Management:**
-```
+**Reduce Resource Usage:**
 - Disable Steam broadcasting
-- Close Steam web browser tabs
-- Minimize friends list
+- Close web browser tabs in Steam
+- Minimize or close friends list
 - Disable automatic screenshot uploads
-- Limit Steam cloud sync during gaming
-```
+- Limit cloud sync during streaming sessions
 
 ---
 

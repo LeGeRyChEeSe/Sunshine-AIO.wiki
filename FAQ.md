@@ -3,21 +3,22 @@
 ## 🎯 General Questions
 
 ### Q: What is Sunshine-AIO and how is it different from regular Sunshine?
-**A:** Sunshine-AIO is an all-in-one installer that sets up Sunshine streaming server along with essential companion tools:
-- **Regular Sunshine:** Just the streaming server
-- **Sunshine-AIO:** Sunshine + Virtual Display Driver + Playnite + optimization tools + automated configuration
+**A:** Sunshine-AIO is an automation tool that simplifies game streaming setup:
+- **Regular Sunshine:** Manual installation and configuration required
+- **Sunshine-AIO:** One-command automated setup with companion tools
 
-It eliminates the manual setup complexity and provides a complete streaming solution out of the box.
+**Includes:** Sunshine server + Virtual Display Driver + Playnite + automated configuration
+**Benefit:** Complete streaming solution in minutes instead of hours
 
 ### Q: Do I need to install Python or Git before using Sunshine-AIO?
-**A:** No! The PowerShell installation script automatically handles everything:
+**A:** No! The installation script handles all dependencies automatically:
 ```powershell
 irm https://sunshine-aio.com/script.ps1 | iex
 ```
-This will automatically install Python 3.8+, Git, and all required dependencies.
+Automatically installs: Python 3.8+, Git, and all required packages.
 
 ### Q: Do I need to uninstall existing Sunshine before using Sunshine-AIO?
-**A:** No, but it's recommended for a clean setup. The installation script can detect and integrate existing installations, or you can use the built-in uninstaller after installation.
+**A:** Not required, but recommended for clean setup. Sunshine-AIO can work with existing installations or help remove them for fresh installation.
 
 ### Q: Which Windows versions are supported?
 **A:** 
@@ -99,11 +100,11 @@ This will automatically install Python 3.8+, Git, and all required dependencies.
 - SSD storage
 
 ### Q: Why does installation require Administrator privileges?
-**A:** Administrator rights are needed for:
-- Installing Windows services (SunshineService)
-- Installing Virtual Display Driver
-- Modifying system display settings
-- Creating firewall exceptions
+**A:** Admin rights are needed for:
+- Windows service installation (SunshineService)
+- Virtual Display Driver installation
+- System display configuration
+- Firewall rule creation
 
 ### Q: Can I run Sunshine-AIO on a virtual machine?
 **A:** Limited support:
@@ -116,17 +117,17 @@ This will automatically install Python 3.8+, Git, and all required dependencies.
 
 ### Q: What ports does Sunshine-AIO use?
 **A:**
-- **47989** - Main streaming port (TCP/UDP)
+- **47989** - Streaming (TCP/UDP)
 - **47990** - Web UI (HTTPS)
-- **48010** - RTSP port (TCP)
-- **Auto-discovery:** mDNS/Bonjour
+- **48010** - RTSP (TCP)
+- **mDNS** - Auto-discovery
 
 ### Q: Can I stream over the internet (WAN)?
-**A:** Yes, with setup:
-1. **Port forwarding:** Forward port 47989 on your router
-2. **Dynamic DNS:** Use service like No-IP if you don't have static IP
-3. **Security:** Enable authentication in Sunshine
-4. **Bandwidth:** Ensure sufficient upload speed (20+ Mbps)
+**A:** Yes, requires setup:
+1. **Router:** Forward port 47989
+2. **DNS:** Dynamic DNS service if no static IP
+3. **Security:** Enable Sunshine authentication
+4. **Bandwidth:** 20+ Mbps upload speed recommended
 
 ### Q: Why is streaming laggy or pixelated?
 **A:** Common causes and solutions:
@@ -139,28 +140,24 @@ This will automatically install Python 3.8+, Git, and all required dependencies.
 ## 🛠️ Troubleshooting Questions
 
 ### Q: Installation fails with "execution of scripts is disabled"
-**A:** PowerShell execution policy issue:
+**A:** Fix PowerShell execution policy:
 ```powershell
 # Run as Administrator
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
 ```
 
 ### Q: Virtual display doesn't appear after installation
-**A:** Try these steps:
-1. **Restart Windows** (required for some systems)
-2. **Check Device Manager** for "IDD HDR" under Display adapters
-3. **Run VDD Control manually:**
-   ```
-   tools\VDD Control\VDD Control.exe
-   Click "Install Driver"
-   ```
+**A:** Troubleshooting steps:
+1. **Restart PC** (required on some systems)
+2. **Device Manager** - Look for "IDD HDR" under Display adapters
+3. **Manual install:** Run VDD Control.exe from tools folder
 
 ### Q: Moonlight shows "Computer is unreachable"
-**A:** Network connectivity issue:
-1. **Same network:** Ensure both devices on same WiFi/LAN
-2. **Firewall:** Allow Sunshine through Windows Firewall
-3. **Manual IP:** Try connecting by IP address instead of auto-discovery
-4. **Antivirus:** Temporarily disable to test
+**A:** Network troubleshooting:
+1. **Same network** - Both devices on same WiFi/LAN
+2. **Firewall** - Allow Sunshine through Windows Firewall
+3. **Manual IP** - Enter host PC IP directly
+4. **Test** - Temporarily disable antivirus
 
 ### Q: Games launch but I see black screen
 **A:** Display capture issue:
@@ -189,37 +186,29 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
 ### Q: How do I update Sunshine-AIO?
 **A:** 
-1. **Fastest method (Recommended):** 
-   ```powershell
-   irm https://sunshine-aio.com/script.ps1 | iex
-   ```
-   When prompted, provide your existing Sunshine-AIO installation path and the tool will automatically update.
+**Easiest method:**
+```powershell
+irm https://sunshine-aio.com/script.ps1 | iex
+```
+The script detects existing installations and updates automatically.
 
-2. **Manual method:**
-   - Check current version: Look at bottom of main menu
-   - Download latest release: GitHub releases page
-   - Backup settings: Export Sunshine configuration
-   - Clean install recommended: Uninstall old version first
+**Manual method:** Download latest release from GitHub and run update option from main menu.
 
 ### Q: How do I completely uninstall Sunshine-AIO?
 **A:** Use the built-in uninstaller:
-```python
-python src/main.py
+```batch
+Sunshine-AIO.bat
 # Select "Uninstall all components"
 ```
 
-This removes:
-- All installed applications
-- Virtual Display Driver
-- Services and registry entries
-- Created files and folders
+**Removes:** All applications, drivers, services, and configuration files
 
 ### Q: Where are configuration files stored?
 **A:**
 - **Sunshine config:** `C:\ProgramData\Sunshine\`
-- **Installation tracker:** `src\misc\variables\installation_tracker.json`
+- **Installation data:** `installation_tracker.json` in project folder
 - **Logs:** `C:\ProgramData\Sunshine\sunshine.log`
-- **App configs:** Sunshine Web UI → Applications
+- **Applications:** Configured via Sunshine Web UI
 
 ## 🤝 Community & Support
 

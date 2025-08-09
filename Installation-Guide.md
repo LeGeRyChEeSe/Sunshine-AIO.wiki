@@ -1,182 +1,133 @@
-# Complete Installation Guide
+# Installation Guide
 
-This comprehensive guide covers all installation methods and configuration options for Sunshine-AIO.
+Detailed installation and configuration guide for Sunshine-AIO streaming setup.
 
 ## 📋 Prerequisites
 
 ### System Requirements
 
-**Minimum Requirements:**
-- **OS:** Windows 10 (version 1903+) or Windows 11
-- **CPU:** 64-bit processor with 2+ cores
-- **RAM:** 4GB available memory
-- **GPU:** DirectX 11 compatible graphics card
-- **Storage:** 2GB free space
-- **Network:** Broadband internet connection
+**Minimum:**
+- Windows 10 (1903+) or Windows 11
+- 4GB RAM, DirectX 11 GPU
+- 2GB storage space
+- Administrator privileges
 
-**Recommended Setup:**
-- **OS:** Windows 11 (latest updates)
-- **CPU:** Modern multi-core processor (Intel i5/AMD Ryzen 5+)
-- **RAM:** 8GB+ system memory
-- **GPU:** Hardware encoding support (NVIDIA GTX 1050+, AMD RX 400+)
-- **Storage:** SSD with 5GB+ free space
-- **Network:** Gigabit ethernet connection
+**Recommended:**
+- Modern CPU (Intel i5/AMD Ryzen 5+)
+- 8GB+ RAM, Hardware encoding GPU (NVIDIA GTX 1050+/AMD RX 400+)
+- SSD storage, Wired network connection
 
-### Required Permissions
-- **Administrator privileges** for installation
-
-*Note: Python 3.8+, Git, and PowerShell execution permissions will be automatically handled by the installation script*
+**Note:** Python, Git, and all dependencies are installed automatically by the script.
 
 ## 🚀 Installation Methods
 
-### Method 1: One-Line PowerShell (Fastest & Recommended)
+### Method 1: Automated Installation (Recommended)
 
-**Single Command Installation:**
+**One Command Setup:**
 ```powershell
-# Run as Administrator - This will automatically download and install
+# Run as Administrator
 irm https://sunshine-aio.com/script.ps1 | iex
 ```
 
-**What it does automatically:**
-- ✅ **Checks system requirements** and compatibility
-- ✅ **Installs Python 3.8+** if not already present
-- ✅ **Installs Git** if not already present
-- ✅ **Downloads latest Sunshine-AIO** from GitHub repository
-- ✅ **Creates Python virtual environment** for isolation
-- ✅ **Installs all required packages** (requests, psutil, etc.)
-- ✅ **Sets up project structure** and creates shortcuts
-- ✅ **Guides through component selection** interactively
-- ✅ **Configures everything** for immediate use
+**Automated Process:**
+- ✅ **System compatibility check**
+- ✅ **Install Python/Git** if needed
+- ✅ **Download Sunshine-AIO** from GitHub
+- ✅ **Setup virtual environment**
+- ✅ **Interactive component selection**
+- ✅ **Complete configuration**
 
-**User interaction required:**
-- Choose installation directory (default provided)
-- Select components to install (Sunshine, VDD, Playnite, etc.)
-- Configure Sunshine settings when prompted
+**User Input Required:**
+- Installation directory selection
+- Component choices (Sunshine, VDD, Playnite)
+- Basic Sunshine configuration
 
-### Method 2: Manual Installation (Advanced Users)
+### Method 2: Manual Installation (Advanced)
 
-**For developers or users who prefer manual control:**
+**For experienced users:**
 
-**Step 1: Download Repository**
-```bash
-# Manually download from GitHub
-https://github.com/LeGeRyChEeSe/Sunshine-AIO/releases
-# Extract to desired location
-```
-
-**Step 2: Manual Setup**
+1. **Download:** Get latest release from [GitHub](https://github.com/LeGeRyChEeSe/Sunshine-AIO/releases)
+2. **Extract:** Unzip to desired location
+3. **Setup Environment:**
 ```powershell
-# Install Python 3.8+ manually if needed
-# Install Git manually if needed
-# Create virtual environment
 python -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt
-python src/main.py
 ```
+4. **Launch:** `python src/main.py`
 
-**Note:** Method 1 (one-line PowerShell) is strongly recommended as it handles all these steps automatically.
+**Note:** Automated installation is recommended for most users.
 
-### Method 3: Legacy/Development Mode
+### Alternative: Direct Launch
 
-**Only use if you already have the repository and want to run directly:**
+**If you have the repository:**
 ```batch
-# Ensure you have the repository downloaded
 # Ensure Python 3.8+ is installed
 python --version
-
-# Install required packages
 pip install -r requirements.txt
-
-# Run as Administrator
 python src/main.py
 ```
-
-**Note:** This method requires manual setup of Python environment and dependencies.
-
-### Method 4: GUI Interface (In Development)
-
-**Coming Soon:**
-- Graphical interface using CustomTkinter
-- Visual component selection
-- Real-time installation progress monitoring
-- Modern, user-friendly design
-
-**Current Status:** GUI interface is being developed and will be available in a future release.
 
 ## 🎛️ Component Selection
 
 ### Core Components
 
 #### 🌞 Sunshine (Required)
-**What it does:** Main streaming server that captures and transmits your screen
-**Installation:** 
-- Downloads official Sunshine installer
-- Installs as Windows service
-- Configures firewall rules
-- Sets up web UI access
+**Function:** Main streaming server for screen capture and transmission
 
-**Configuration:**
-```json
-{
-  "hostname": "your-pc-name",
-  "port": 47989,
-  "cert": "sunshine.cert",
-  "key": "sunshine.key"
-}
-```
+**Installation includes:**
+- Official Sunshine installer
+- Windows service setup
+- Firewall configuration
+- Web UI (https://localhost:47990)
+
+**Default configuration:**
+- Port: 47989 (streaming)
+- Port: 47990 (web interface)
+- Auto-generated certificates
 
 #### 🖥️ Virtual Display Driver (Recommended)
-**What it does:** Creates virtual monitors for independent streaming
-**Benefits:**
-- Stream without affecting your main display
-- Custom resolutions for different clients
-- Multiple virtual displays support
-- HDR passthrough capability
+**Function:** Creates virtual monitors for independent streaming
 
-**Installation Process:**
-1. Downloads IDD Sample Driver
-2. Installs driver certificates
-3. Creates virtual display device
-4. Configures display profiles
+**Benefits:**
+- Stream without affecting main display
+- Custom resolutions per client
+- Multiple virtual displays
+- HDR support
+
+**Uses:** Microsoft IDD Sample Driver (free, open-source)
 
 ### Optional Components
 
 #### 📱 Sunshine Virtual Monitor (Advanced)
-**What it does:** Advanced virtual display management with PowerShell scripts
-**Features:**
-- Dynamic resolution matching
-- HDR on/off switching
-- Multi-monitor configuration
-- Client-specific display setups
+**Function:** Advanced display management through PowerShell automation
 
-**Installation Includes:**
-- PowerShell management scripts
-- Multi Monitor Tool integration
-- VSync Toggle utility
-- Display configuration automation
+**Features:**
+- Automatic resolution matching
+- HDR switching
+- Multi-monitor support
+- Client-specific configurations
+
+**Includes:** PowerShell scripts, Multi Monitor Tool, VSync Toggle
 
 #### 🎮 Playnite (Game Library)
-**What it does:** Unified game library manager for all gaming platforms
-**Supports:**
-- Steam, Epic Games Store, GOG
-- Xbox Game Pass, Origin, Uplay
-- Emulators and standalone games
-- Custom game categories
+**Function:** Universal game library manager
 
-**Configuration Options:**
-- Fullscreen mode optimization
-- Controller support setup
-- Theme customization
-- Metadata scraping
+**Supported Platforms:**
+- Steam, Epic Games, GOG, Xbox Game Pass
+- Origin, Uplay, emulators
+- Custom game additions
+
+**Optimized for streaming** with fullscreen mode and controller support
 
 #### 👁️ Playnite Watcher (Stream Integration)
-**What it does:** Enhances Playnite with streaming-specific features
+**Function:** Enhances Playnite for streaming
+
 **Features:**
-- Automatic game detection
-- Stream session logging
-- Performance monitoring
-- Integration helpers
+- Automatic game import
+- Session monitoring
+- Performance tracking
+- Stream integration helpers
 
 ## ⚙️ Installation Configuration
 
@@ -417,45 +368,31 @@ System Events: Windows Event Viewer → Sunshine
 
 ### Update Process
 
-**1. Backup Current Setup:**
-```batch
-# Export Sunshine configuration
-# Backup installation tracker
-copy "src\misc\variables\installation_tracker.json" backup_tracker.json
+**Easiest Method:**
+```powershell
+# Run the installer again - it will detect and update existing installation
+irm https://sunshine-aio.com/script.ps1 | iex
 ```
 
-**2. Download New Version:**
-```bash
-git pull origin main
-# Or download latest release ZIP
-```
+**Manual Update:**
+1. **Backup:** Export Sunshine configuration from Web UI
+2. **Download:** Latest release from GitHub
+3. **Update:** Run `python src/main.py` and select update option
+4. **Restore:** Re-import Sunshine settings if needed
 
-**3. Run Update:**
-```batch
-python src/main.py
-# Select "Update components" option
-```
+## 🚨 Security Best Practices
 
-**4. Restore Settings:**
-```
-Import previous Sunshine configuration
-Verify all applications still work
-Test streaming functionality
-```
-
-## 🚨 Security Considerations
+### Essential Security
+- **Set strong passwords** in Sunshine Web UI
+- **Enable authentication** for remote access
+- **Keep Windows updated**
+- **Monitor firewall logs**
 
 ### Network Security
-- **Change default passwords** immediately
-- **Use strong certificates** for HTTPS
-- **Configure firewall rules** appropriately
-- **Monitor access logs** regularly
-
-### System Security
-- **Run with minimal privileges** when possible
-- **Keep components updated**
-- **Regular security scans**
-- **Monitor system resources**
+- **Use VPN** for internet streaming
+- **Change default ports** if exposing to internet
+- **Regular certificate updates**
+- **Monitor access attempts**
 
 ---
 

@@ -80,29 +80,29 @@ Get-PnpDevice -Class "Display" | Where-Object {$_.FriendlyName -like "*Virtual*"
 
 ## 🔧 Next Steps
 
-Once basic streaming works:
+Now that basic streaming works:
 
-1. **[Install Playnite](Playnite-Setup)** for game library management
-2. **[Configure HDR](HDR-Configuration)** if you have HDR displays
-3. **[Add more applications](Installation-Guide#adding-applications)** to stream
-4. **[Optimize settings](Troubleshooting#performance-optimization)** for your network
+1. **[Add games and apps](Installation-Guide#adding-applications)** to your Sunshine library
+2. **[Install Playnite](Playnite-Setup)** for unified game management 
+3. **[Configure Steam](Steam-Integration)** for gaming-optimized streaming
+4. **[Optimize performance](Troubleshooting#performance-optimization)** for your setup
 
-## ⚠️ Common Quick Issues
+## ⚠️ Quick Fixes
 
-### "Connection failed" in Moonlight
-- **Check Windows Firewall** - Allow Sunshine through firewall
-- **Verify network** - Both devices on same network
-- **Check port 47989** - Default streaming port
+### Can't connect with Moonlight
+- **Check firewall** - Allow Sunshine through Windows Firewall
+- **Same network** - Ensure both devices use same WiFi/LAN
+- **Manual IP** - Try entering host PC IP address directly
 
-### "No displays available" error
-- **Run as Administrator** - VDD requires admin privileges
-- **Restart after VDD install** - Some systems need reboot
-- **Check display settings** - Virtual display should appear
+### No virtual display after installation
+- **Reboot PC** - Some systems require restart after driver install
+- **Check Device Manager** - Look for "IDD HDR" under Display adapters
+- **Run as Admin** - Virtual Display Driver needs admin privileges
 
-### Performance issues
-- **Adjust bitrate** in Sunshine settings (default: 20 Mbps)
-- **Change resolution** to match client display
-- **Close unnecessary programs** on host PC
+### Poor streaming quality
+- **Lower bitrate** in Sunshine Web UI (try 15 Mbps)
+- **Match resolution** to your client device screen
+- **Use wired connection** instead of WiFi when possible
 
 ## 🆘 Still Having Issues?
 
